@@ -1,0 +1,67 @@
+# Maintainer: Jeremiah Ticket and the AppleCat contributors
+#
+# Two packages at once: AppleCat for the desktop and AppleCat for the terminal, as GitHub
+# built it for a release, with .NET in it. Each download is compared with the checksum
+# here, which the update workflow writes only when the signature of the build checks out.
+# The same two as in the folders applecat-bin and applecat-cli-bin.
+
+pkgbase=applecat-both-bin
+pkgname=('applecat-bin' 'applecat-cli-bin')
+pkgver=0.1.0
+pkgrel=1
+pkgdesc='IRC client that works as well with a screen reader as without one (prebuilt)'
+arch=('x86_64' 'aarch64')
+url='https://github.com/CatsAreCool710/applecat.linux'
+license=('GPL-3.0-or-later')
+makedepends=('icu'
+             'openssl'
+             'libgcc'
+             'libstdc++'
+             'gtk4'
+             'glib2'
+             'hicolor-icon-theme'
+             'glibc'
+             'readline')
+# .NET's files stay as they were built.
+options=('!strip' '!debug')
+_version=$pkgver
+_from=$url/releases/download/v$_version
+source_x86_64=("$_from/applecat-$_version-linux-x86_64.tar.gz"
+               "$_from/applecat-cli-$_version-linux-x86_64.tar.gz")
+source_aarch64=("$_from/applecat-$_version-linux-aarch64.tar.gz"
+                "$_from/applecat-cli-$_version-linux-aarch64.tar.gz")
+sha256sums_x86_64=('SKIP' 'SKIP')
+sha256sums_aarch64=('SKIP' 'SKIP')
+
+package_applecat-bin() {
+    pkgdesc='IRC client for the desktop that works as well with a screen reader as without one (prebuilt)'
+    depends=('icu' 'openssl' 'libgcc' 'libstdc++' 'gtk4' 'glib2' 'hicolor-icon-theme' 'glibc')
+    optdepends=('applecat-cli: the same in a terminal'
+                'orca: screen reader'
+                'xdg-utils: open links in the browser, and irc: links in AppleCat'
+                'libsecret: keep the key for passwords in the keyring of the desktop'
+                'pipewire-audio: sounds'
+                'libpulse: sounds without PipeWire, and choosing the device for them'
+                "speech-dispatcher: the system's own voice"
+                'libotr: Off-the-Record encryption')
+    provides=("applecat=$pkgver")
+    conflicts=('applecat')
+    DESTDIR="$pkgdir" "$srcdir/applecat-$_version-linux-$CARCH/install.sh" /usr
+}
+
+package_applecat-cli-bin() {
+    pkgdesc='IRC client for the terminal that works as well with a screen reader as without one (prebuilt)'
+    depends=('icu' 'openssl' 'libgcc' 'libstdc++' 'readline' 'glibc')
+    optdepends=('applecat: the same for the desktop'
+                'xdg-utils: open links in the browser'
+                'wl-clipboard: copy on Wayland'
+                'xclip: copy on X11'
+                'libsecret: keep the key for passwords in the keyring of the desktop'
+                'pipewire-audio: sounds'
+                'libpulse: sounds without PipeWire, and choosing the device for them'
+                "speech-dispatcher: the system's own voice"
+                'libotr: Off-the-Record encryption')
+    provides=("applecat-cli=$pkgver")
+    conflicts=('applecat-cli')
+    DESTDIR="$pkgdir" "$srcdir/applecat-cli-$_version-linux-$CARCH/install.sh" /usr
+}

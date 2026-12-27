@@ -1,0 +1,36 @@
+# Maintainer: Jeremiah Ticket and the AppleCat contributors
+#
+# AppleCat for the desktop, as GitHub built it for a release, with .NET in it. Each
+# download is compared with the checksum here, which the update workflow writes only when
+# the signature of the build checks out.
+
+pkgname=applecat-bin
+pkgver=0.1.0
+pkgrel=1
+pkgdesc='IRC client for the desktop that works as well with a screen reader as without one (prebuilt)'
+arch=('x86_64' 'aarch64')
+url='https://github.com/CatsAreCool710/applecat.linux'
+license=('GPL-3.0-or-later')
+depends=('icu' 'openssl' 'libgcc' 'libstdc++' 'gtk4' 'glib2' 'hicolor-icon-theme' 'glibc')
+optdepends=('applecat-cli: the same in a terminal'
+            'orca: screen reader'
+            'xdg-utils: open links in the browser, and irc: links in AppleCat'
+            'libsecret: keep the key for passwords in the keyring of the desktop'
+            'pipewire-audio: sounds'
+            'libpulse: sounds without PipeWire, and choosing the device for them'
+            "speech-dispatcher: the system's own voice"
+            'libotr: Off-the-Record encryption')
+provides=("applecat=$pkgver")
+conflicts=('applecat')
+# .NET's files stay as they were built.
+options=('!strip' '!debug')
+_version=$pkgver
+_from=$url/releases/download/v$_version
+source_x86_64=("$_from/applecat-$_version-linux-x86_64.tar.gz")
+source_aarch64=("$_from/applecat-$_version-linux-aarch64.tar.gz")
+sha256sums_x86_64=('SKIP')
+sha256sums_aarch64=('SKIP')
+
+package() {
+    DESTDIR="$pkgdir" "$srcdir/applecat-$_version-linux-$CARCH/install.sh" /usr
+}

@@ -1,0 +1,34 @@
+pkgbase = applecat-cli
+	pkgdesc = IRC client for the terminal that works as well with a screen reader as without one
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/CatsAreCool710/applecat.linux
+	arch = x86_64
+	arch = aarch64
+	license = GPL-3.0-or-later
+	checkdepends = libotr
+	checkdepends = readline
+	makedepends = dotnet-sdk-11.0
+	makedepends = git
+	depends = dotnet-runtime-11.0
+	depends = readline
+	depends = glibc
+	optdepends = applecat: the same for the desktop
+	optdepends = xdg-utils: open links in the browser
+	optdepends = wl-clipboard: copy on Wayland
+	optdepends = xclip: copy on X11
+	optdepends = libsecret: keep the key for passwords in the keyring of the desktop
+	optdepends = pipewire-audio: sounds
+	optdepends = libpulse: sounds without PipeWire, and choosing the device for them
+	optdepends = speech-dispatcher: the system's own voice
+	optdepends = libotr: Off-the-Record encryption
+	options = !strip
+	options = !debug
+	source = git+https://github.com/CatsAreCool710/applecat.linux.git#tag=v0.1.0
+	source = git+https://github.com/CatsAreCool710/applecat.core.git
+	source = git+https://github.com/CatsAreCool710/applecat.irc.git
+	sha256sums = SKIP
+	sha256sums = SKIP
+	sha256sums = SKIP
+
+pkgname = applecat-cli

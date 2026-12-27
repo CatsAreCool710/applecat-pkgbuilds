@@ -1,0 +1,34 @@
+pkgbase = applecat-bin
+	pkgdesc = IRC client for the desktop that works as well with a screen reader as without one (prebuilt)
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/CatsAreCool710/applecat.linux
+	arch = x86_64
+	arch = aarch64
+	license = GPL-3.0-or-later
+	depends = icu
+	depends = openssl
+	depends = libgcc
+	depends = libstdc++
+	depends = gtk4
+	depends = glib2
+	depends = hicolor-icon-theme
+	depends = glibc
+	optdepends = applecat-cli: the same in a terminal
+	optdepends = orca: screen reader
+	optdepends = xdg-utils: open links in the browser, and irc: links in AppleCat
+	optdepends = libsecret: keep the key for passwords in the keyring of the desktop
+	optdepends = pipewire-audio: sounds
+	optdepends = libpulse: sounds without PipeWire, and choosing the device for them
+	optdepends = speech-dispatcher: the system's own voice
+	optdepends = libotr: Off-the-Record encryption
+	provides = applecat=0.1.0
+	conflicts = applecat
+	options = !strip
+	options = !debug
+	source_x86_64 = https://github.com/CatsAreCool710/applecat.linux/releases/download/v0.1.0/applecat-0.1.0-linux-x86_64.tar.gz
+	sha256sums_x86_64 = SKIP
+	source_aarch64 = https://github.com/CatsAreCool710/applecat.linux/releases/download/v0.1.0/applecat-0.1.0-linux-aarch64.tar.gz
+	sha256sums_aarch64 = SKIP
+
+pkgname = applecat-bin

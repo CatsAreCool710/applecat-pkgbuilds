@@ -1,0 +1,60 @@
+pkgbase = applecat-both-git
+	pkgdesc = IRC client that works as well with a screen reader as without one (dev branch)
+	pkgver = 0.1.0.r21.g2a22a78
+	pkgrel = 1
+	url = https://github.com/CatsAreCool710/applecat.linux
+	arch = x86_64
+	arch = aarch64
+	license = GPL-3.0-or-later
+	checkdepends = libotr
+	makedepends = dotnet-sdk-11.0
+	makedepends = git
+	makedepends = dotnet-runtime-11.0
+	makedepends = gtk4
+	makedepends = glib2
+	makedepends = hicolor-icon-theme
+	makedepends = glibc
+	makedepends = readline
+	options = !strip
+	options = !debug
+	source = git+https://github.com/CatsAreCool710/applecat.linux.git#branch=dev
+	source = git+https://github.com/CatsAreCool710/applecat.core.git
+	source = git+https://github.com/CatsAreCool710/applecat.irc.git
+	sha256sums = SKIP
+	sha256sums = SKIP
+	sha256sums = SKIP
+
+pkgname = applecat-git
+	pkgdesc = IRC client for the desktop that works as well with a screen reader as without one (dev branch)
+	depends = dotnet-runtime-11.0
+	depends = gtk4
+	depends = glib2
+	depends = hicolor-icon-theme
+	depends = glibc
+	optdepends = applecat-cli: the same in a terminal
+	optdepends = orca: screen reader
+	optdepends = xdg-utils: open links in the browser, and irc: links in AppleCat
+	optdepends = libsecret: keep the key for passwords in the keyring of the desktop
+	optdepends = pipewire-audio: sounds
+	optdepends = libpulse: sounds without PipeWire, and choosing the device for them
+	optdepends = speech-dispatcher: the system's own voice
+	optdepends = libotr: Off-the-Record encryption
+	provides = applecat=0.1.0
+	conflicts = applecat
+
+pkgname = applecat-cli-git
+	pkgdesc = IRC client for the terminal that works as well with a screen reader as without one (dev branch)
+	depends = dotnet-runtime-11.0
+	depends = readline
+	depends = glibc
+	optdepends = applecat: the same for the desktop
+	optdepends = xdg-utils: open links in the browser
+	optdepends = wl-clipboard: copy on Wayland
+	optdepends = xclip: copy on X11
+	optdepends = libsecret: keep the key for passwords in the keyring of the desktop
+	optdepends = pipewire-audio: sounds
+	optdepends = libpulse: sounds without PipeWire, and choosing the device for them
+	optdepends = speech-dispatcher: the system's own voice
+	optdepends = libotr: Off-the-Record encryption
+	provides = applecat-cli=0.1.0
+	conflicts = applecat-cli

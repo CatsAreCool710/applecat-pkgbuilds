@@ -1,0 +1,76 @@
+# Maintainer: Jeremiah Ticket and the AppleCat contributors
+#
+# AppleCat for the desktop, built from the newest commit on its dev branch: what the
+# development builds are made from. It may break.
+
+pkgname=applecat-git
+pkgver=0.1.0.r21.g2a22a78
+pkgrel=1
+pkgdesc='IRC client for the desktop that works as well with a screen reader as without one (dev branch)'
+arch=('x86_64' 'aarch64')
+url='https://github.com/CatsAreCool710/applecat.linux'
+license=('GPL-3.0-or-later')
+depends=('dotnet-runtime-11.0' 'gtk4' 'glib2' 'hicolor-icon-theme' 'glibc')
+optdepends=('applecat-cli: the same in a terminal'
+            'orca: screen reader'
+            'xdg-utils: open links in the browser, and irc: links in AppleCat'
+            'libsecret: keep the key for passwords in the keyring of the desktop'
+            'pipewire-audio: sounds'
+            'libpulse: sounds without PipeWire, and choosing the device for them'
+            "speech-dispatcher: the system's own voice"
+            'libotr: Off-the-Record encryption')
+makedepends=('dotnet-sdk-11.0' 'git')
+checkdepends=('libotr' 'readline')
+provides=("applecat=${pkgver%%.r*}")
+conflicts=('applecat')
+# .NET's files stay as they were built.
+options=('!strip' '!debug')
+# GitHub's own archives leave out the libraries, so they come from git, and prepare() puts
+# them where the program looks for them.
+source=("git+$url.git#branch=dev"
+        'git+https://github.com/CatsAreCool710/applecat.core.git'
+        'git+https://github.com/CatsAreCool710/applecat.irc.git')
+sha256sums=('SKIP' 'SKIP' 'SKIP')
+
+pkgver() {
+    cd applecat.linux
+    local version
+    version=$(sed -n 's:.*<Version>\(.*\)</Version>.*:\1:p' Directory.Build.props)
+    printf '%s.r%s.g%s' "$version" "$(git rev-list --count HEAD)" "$(git rev-parse --short=7 HEAD)"
+}
+
+_settings() {
+    # What .NET downloads and writes stays in this folder.
+    export NUGET_PACKAGES="$srcdir/nuget" DOTNET_CLI_HOME="$srcdir/dotnet"
+    export DOTNET_CLI_TELEMETRY_OPTOUT=1 DOTNET_NOLOGO=1 DOTNET_GENERATE_ASPNET_CERTIFICATE=false
+}
+
+prepare() {
+    _settings
+    cd applecat.linux
+    git submodule init
+    git config submodule.applecat.core.url "$srcdir/applecat.core"
+    git -c protocol.file.allow=always submodule update
+    cd applecat.core
+    git submodule init
+    git config submodule.applecat.irc.url "$srcdir/applecat.irc"
+    git -c protocol.file.allow=always submodule update
+    cd "$srcdir/applecat.linux"
+    dotnet restore --locked-mode
+}
+
+build() {
+    _settings
+    cd applecat.linux
+    scripts/pack.sh --system applecat
+}
+
+check() {
+    _settings
+    cd applecat.linux
+    scripts/test.sh
+}
+
+package() {
+    DESTDIR="$pkgdir" "$srcdir/applecat.linux/artifacts/applecat/install.sh" /usr
+}
