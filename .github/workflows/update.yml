@@ -34,7 +34,7 @@ jobs:
     steps:
       - name: Tools, and a user for makepkg
         run: |
-          pacman -Syu --noconfirm --needed git github-cli jq namcap desktop-file-utils xdg-utils
+          pacman -Syu --noconfirm --needed git github-cli jq namcap desktop-file-utils
           useradd --create-home builder
           archives=$(runuser -u builder -- mktemp -d)
           echo "APPLECAT_ARCHIVES=$archives" >>"$GITHUB_ENV"

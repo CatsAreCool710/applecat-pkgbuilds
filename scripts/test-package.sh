@@ -13,7 +13,7 @@
 # pinned checksums too; they are not run here.
 #
 # Run as root, it runs makepkg as BUILD_USER (default: builder), who needs
-# sudo for pacman. Needs namcap, desktop-file-utils and xdg-utils. Changes the system it runs on: use a
+# sudo for pacman. Needs namcap and desktop-file-utils. Changes the system it runs on: use a
 # container.
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -36,7 +36,6 @@ as_root() {
 work=$(mktemp -d)
 chmod 755 "$work"
 trap 'rm -rf "$work"' EXIT
-echo >"$work/cats.applecat"
 sed -e 's/^CARCH=.*/CARCH="aarch64"/' -e 's/^CHOST=.*/CHOST="aarch64-unknown-linux-gnu"/' \
     /etc/makepkg.conf >"$work/aarch64.conf"
 
@@ -94,7 +93,7 @@ for folder in "$@"; do
     if grep -q '/applications/' <<<"$files"; then
         desktop-file-validate /usr/share/applications/io.github.applecat.AppleCat.desktop
         grep -qx 'x-scheme-handler/irc=io.github.applecat.AppleCat.desktop;' /usr/share/applications/mimeinfo.cache
-        [ "$(XDG_DATA_DIRS=/usr/share xdg-mime query filetype "$work/cats.applecat")" = application/x-applecat-package ]
+        grep -qx 'application/x-applecat-package:\*.applecat' /usr/share/mime/globs
     fi
     as_root pacman -Rns --noconfirm "${names[@]}"
 
