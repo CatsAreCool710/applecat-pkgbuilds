@@ -9,7 +9,7 @@
 
 pkgbase=applecat-both-dev-bin
 pkgname=('applecat-dev-bin' 'applecat-cli-dev-bin')
-pkgver=0.1.0dev21
+pkgver=0.1.0dev23
 pkgrel=1
 pkgdesc='IRC client that works as well with a screen reader as without one (prebuilt development build)'
 arch=('x86_64' 'aarch64')
@@ -33,8 +33,8 @@ source_x86_64=("$_from/applecat-$_version-linux-x86_64.tar.gz"
                "$_from/applecat-cli-$_version-linux-x86_64.tar.gz")
 source_aarch64=("$_from/applecat-$_version-linux-aarch64.tar.gz"
                 "$_from/applecat-cli-$_version-linux-aarch64.tar.gz")
-sha256sums_x86_64=('276b06ffcf77f54d062841518db1e15586cf2459ef04c2706a5b747fcc76baef' 'd3c49b3fd1057f0fc54c1fbf9468024e0f31f4dadebbf1b179fce38ae04b0779')
-sha256sums_aarch64=('0a9c02c8d2bb72bad3d73894864c8d79e3715fdca7ab7b64ac0fa3b9c00bbb9b' 'f1a2e52f3bd39eba6bca90e584614e570203cb88c2c159222cdea9a98fd67c06')
+sha256sums_x86_64=('eb75614be57e19fa59a4cfdfef6023199fc15662184a26f3d838fc88d0efac0f' 'aa3f9cb0fc0c384e4fa15d8667f4029cb5dbb754045f0b0882413c3154a968e2')
+sha256sums_aarch64=('b88d38a1ad3a34dd4ed69f6aa3d14eb5d2c2ea46f17198ca9dc80cc515d2f0e4' 'c1958887629242caa60ff6c2e8ab7856e617c5e96cc31939909bdc6e11305563')
 
 package_applecat-dev-bin() {
     pkgdesc='IRC client for the desktop that works as well with a screen reader as without one (prebuilt development build)'
