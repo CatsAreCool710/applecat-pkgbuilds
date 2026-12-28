@@ -11,6 +11,7 @@ pkgbase = applecat-dev-bin
 	depends = libgcc
 	depends = libstdc++
 	depends = gtk4
+	depends = webkitgtk-6.0
 	depends = glib2
 	depends = hicolor-icon-theme
 	depends = glibc
@@ -21,7 +22,7 @@ pkgbase = applecat-dev-bin
 	optdepends = alsa-lib: sounds without a sound server
 	optdepends = pipewire-audio: sounds
 	optdepends = libpulse: sounds without PipeWire, and choosing the device for them
-	optdepends = speech-dispatcher: the system's own voice
+	optdepends = speech-dispatcher: the fallback voice, for when no screen reader runs
 	optdepends = libotr: Off-the-Record encryption
 	provides = applecat=0.1.0dev107
 	conflicts = applecat

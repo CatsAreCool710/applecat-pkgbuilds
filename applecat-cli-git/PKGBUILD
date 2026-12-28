@@ -19,7 +19,7 @@ optdepends=('applecat: the same for the desktop'
             'alsa-lib: sounds without a sound server'
             'pipewire-audio: sounds'
             'libpulse: sounds without PipeWire, and choosing the device for them'
-            "speech-dispatcher: the system's own voice"
+            "speech-dispatcher: the fallback voice, for when no screen reader runs"
             'libotr: Off-the-Record encryption')
 makedepends=('dotnet-sdk-11.0' 'git')
 checkdepends=('libotr' 'readline')

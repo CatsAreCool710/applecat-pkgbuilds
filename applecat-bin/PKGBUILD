@@ -11,7 +11,7 @@ pkgdesc='IRC client for the desktop that works as well with a screen reader as w
 arch=('x86_64' 'aarch64')
 url='https://github.com/CatsAreCool710/applecat.linux'
 license=('GPL-3.0-or-later')
-depends=('icu' 'openssl' 'libgcc' 'libstdc++' 'gtk4' 'glib2' 'hicolor-icon-theme' 'glibc')
+depends=('icu' 'openssl' 'libgcc' 'libstdc++' 'gtk4' 'webkitgtk-6.0' 'glib2' 'hicolor-icon-theme' 'glibc')
 optdepends=('applecat-cli: the same in a terminal'
             'orca: screen reader'
             'xdg-utils: open links in the browser, and irc: links in AppleCat'
@@ -19,7 +19,7 @@ optdepends=('applecat-cli: the same in a terminal'
             'alsa-lib: sounds without a sound server'
             'pipewire-audio: sounds'
             'libpulse: sounds without PipeWire, and choosing the device for them'
-            "speech-dispatcher: the system's own voice"
+            "speech-dispatcher: the fallback voice, for when no screen reader runs"
             'libotr: Off-the-Record encryption')
 provides=("applecat=$pkgver")
 conflicts=('applecat')

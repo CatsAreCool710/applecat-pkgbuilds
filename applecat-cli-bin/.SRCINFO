@@ -20,7 +20,7 @@ pkgbase = applecat-cli-bin
 	optdepends = alsa-lib: sounds without a sound server
 	optdepends = pipewire-audio: sounds
 	optdepends = libpulse: sounds without PipeWire, and choosing the device for them
-	optdepends = speech-dispatcher: the system's own voice
+	optdepends = speech-dispatcher: the fallback voice, for when no screen reader runs
 	optdepends = libotr: Off-the-Record encryption
 	provides = applecat-cli=0.1.0
 	conflicts = applecat-cli

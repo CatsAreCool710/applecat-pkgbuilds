@@ -28,6 +28,7 @@ pkgname = applecat-git
 	pkgdesc = IRC client for the desktop that works as well with a screen reader as without one (dev branch)
 	depends = dotnet-runtime-11.0
 	depends = gtk4
+	depends = webkitgtk-6.0
 	depends = glib2
 	depends = hicolor-icon-theme
 	depends = glibc
@@ -38,7 +39,7 @@ pkgname = applecat-git
 	optdepends = alsa-lib: sounds without a sound server
 	optdepends = pipewire-audio: sounds
 	optdepends = libpulse: sounds without PipeWire, and choosing the device for them
-	optdepends = speech-dispatcher: the system's own voice
+	optdepends = speech-dispatcher: the fallback voice, for when no screen reader runs
 	optdepends = libotr: Off-the-Record encryption
 	provides = applecat=0.1.0
 	conflicts = applecat
@@ -56,7 +57,7 @@ pkgname = applecat-cli-git
 	optdepends = alsa-lib: sounds without a sound server
 	optdepends = pipewire-audio: sounds
 	optdepends = libpulse: sounds without PipeWire, and choosing the device for them
-	optdepends = speech-dispatcher: the system's own voice
+	optdepends = speech-dispatcher: the fallback voice, for when no screen reader runs
 	optdepends = libotr: Off-the-Record encryption
 	provides = applecat-cli=0.1.0
 	conflicts = applecat-cli

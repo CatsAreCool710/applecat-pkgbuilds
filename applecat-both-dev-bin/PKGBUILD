@@ -38,7 +38,7 @@ sha256sums_aarch64=('76534c1fb5ec352ecd33698e7910aad5efd3df2a579bc6cf2b10f37cb51
 
 package_applecat-dev-bin() {
     pkgdesc='IRC client for the desktop that works as well with a screen reader as without one (prebuilt development build)'
-    depends=('icu' 'openssl' 'libgcc' 'libstdc++' 'gtk4' 'glib2' 'hicolor-icon-theme' 'glibc')
+    depends=('icu' 'openssl' 'libgcc' 'libstdc++' 'gtk4' 'webkitgtk-6.0' 'glib2' 'hicolor-icon-theme' 'glibc')
     optdepends=('applecat-cli: the same in a terminal'
                 'orca: screen reader'
                 'xdg-utils: open links in the browser, and irc: links in AppleCat'
@@ -46,7 +46,7 @@ package_applecat-dev-bin() {
                 'alsa-lib: sounds without a sound server'
                 'pipewire-audio: sounds'
                 'libpulse: sounds without PipeWire, and choosing the device for them'
-                "speech-dispatcher: the system's own voice"
+                "speech-dispatcher: the fallback voice, for when no screen reader runs"
                 'libotr: Off-the-Record encryption')
     provides=("applecat=$pkgver")
     conflicts=('applecat')
@@ -69,7 +69,7 @@ package_applecat-cli-dev-bin() {
                 'alsa-lib: sounds without a sound server'
                 'pipewire-audio: sounds'
                 'libpulse: sounds without PipeWire, and choosing the device for them'
-                "speech-dispatcher: the system's own voice"
+                "speech-dispatcher: the fallback voice, for when no screen reader runs"
                 'libotr: Off-the-Record encryption')
     provides=("applecat-cli=$pkgver")
     conflicts=('applecat-cli')
