@@ -1,6 +1,6 @@
 pkgbase = applecat-both-dev-bin
 	pkgdesc = IRC client that works as well with a screen reader as without one (prebuilt development build)
-	pkgver = 0.1.0dev30
+	pkgver = 0.1.0dev33
 	pkgrel = 1
 	url = https://github.com/CatsAreCool710/applecat.linux
 	arch = x86_64
@@ -17,14 +17,14 @@ pkgbase = applecat-both-dev-bin
 	makedepends = readline
 	options = !strip
 	options = !debug
-	source_x86_64 = https://github.com/CatsAreCool710/applecat.linux/releases/download/v0.1.0-dev.30/applecat-0.1.0-dev.30-linux-x86_64.tar.gz
-	source_x86_64 = https://github.com/CatsAreCool710/applecat.linux/releases/download/v0.1.0-dev.30/applecat-cli-0.1.0-dev.30-linux-x86_64.tar.gz
-	sha256sums_x86_64 = 69f474687e90a6454527ba88d01e71d3667075b8b734edd7a2c088a95fd07d26
-	sha256sums_x86_64 = 3da0a8400f24e19de54c9f064d83a3729725d566a163e8ba1161061392f14551
-	source_aarch64 = https://github.com/CatsAreCool710/applecat.linux/releases/download/v0.1.0-dev.30/applecat-0.1.0-dev.30-linux-aarch64.tar.gz
-	source_aarch64 = https://github.com/CatsAreCool710/applecat.linux/releases/download/v0.1.0-dev.30/applecat-cli-0.1.0-dev.30-linux-aarch64.tar.gz
-	sha256sums_aarch64 = 1a912699fef55b38185fb002ce477372f6be5e4cb7fea1efe8f949e031cdbe73
-	sha256sums_aarch64 = f4c543f7b0066e4dafcbe7fe925351cc3e87845517261be6ff487e5e1221fb3d
+	source_x86_64 = https://github.com/CatsAreCool710/applecat.linux/releases/download/v0.1.0-dev.33/applecat-0.1.0-dev.33-linux-x86_64.tar.gz
+	source_x86_64 = https://github.com/CatsAreCool710/applecat.linux/releases/download/v0.1.0-dev.33/applecat-cli-0.1.0-dev.33-linux-x86_64.tar.gz
+	sha256sums_x86_64 = 3e75036e06acd8f1abecb1dade2d049ff1b5787a5857df150c08b1980ebe0f77
+	sha256sums_x86_64 = 5dee821835cc9d199063f673f27edceb90044e5298743d1f3b09842f584e138e
+	source_aarch64 = https://github.com/CatsAreCool710/applecat.linux/releases/download/v0.1.0-dev.33/applecat-0.1.0-dev.33-linux-aarch64.tar.gz
+	source_aarch64 = https://github.com/CatsAreCool710/applecat.linux/releases/download/v0.1.0-dev.33/applecat-cli-0.1.0-dev.33-linux-aarch64.tar.gz
+	sha256sums_aarch64 = 26ac7b080faf7ceaa8c262198e77635645b7558a9a637c14308cec128c5327eb
+	sha256sums_aarch64 = 743b76956209a628bf86d0a0002e599053cfeb8dbe067f1a254a49351c05a5a3
 
 pkgname = applecat-dev-bin
 	pkgdesc = IRC client for the desktop that works as well with a screen reader as without one (prebuilt development build)
@@ -45,7 +45,7 @@ pkgname = applecat-dev-bin
 	optdepends = libpulse: sounds without PipeWire, and choosing the device for them
 	optdepends = speech-dispatcher: the system's own voice
 	optdepends = libotr: Off-the-Record encryption
-	provides = applecat=0.1.0dev30
+	provides = applecat=0.1.0dev33
 	conflicts = applecat
 
 pkgname = applecat-cli-dev-bin
@@ -66,5 +66,5 @@ pkgname = applecat-cli-dev-bin
 	optdepends = libpulse: sounds without PipeWire, and choosing the device for them
 	optdepends = speech-dispatcher: the system's own voice
 	optdepends = libotr: Off-the-Record encryption
-	provides = applecat-cli=0.1.0dev30
+	provides = applecat-cli=0.1.0dev33
 	conflicts = applecat-cli
