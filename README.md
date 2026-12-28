@@ -65,7 +65,7 @@ For another kind, use its folder instead, such as `applecat-both-git`. `makepkg 
 
 Those built on your computer need the .NET 11 SDK, which `makepkg` installs from Arch's own packages. It runs AppleCat's tests too. Arch Linux ARM may not have that SDK. Use the ready made ones there.
 
-pacman lists what else AppleCat can use, such as `pipewire-audio` for sounds, `libsecret` for keeping passwords, and `speech-dispatcher` for the system's own voice.
+pacman lists what else AppleCat can use, such as `pipewire-audio` or `alsa-lib` for sounds, `libsecret` for keeping passwords, and `speech-dispatcher` for the system's own voice.
 
 ## Updating
 
@@ -98,7 +98,7 @@ gh attestation verify applecat-*-linux-x86_64.tar.gz --repo CatsAreCool710/apple
 
 ### What is tested
 
-Before the workflow commits a change, it builds each package that changed in a clean Arch Linux, checks the PKGBUILD and the package with `namcap`, and installs it. Every program has to find its libraries and say its version. The desktop version's menu entry, links and file type have to be known to the system. Then it is removed again. The windows are not opened there.
+Before the workflow commits a change, it builds each package that changed in a clean Arch Linux, checks the PKGBUILD and the package with `namcap`, and installs it. Every program has to find its libraries and say its version. The desktop version's menu entry, links and file type have to be known to the system. Then it is removed again.
 
 That Arch Linux is for x86-64. For ARM, only the downloads are checked: their signatures and checksums. GitHub starts the ARM programs once when it builds them.
 

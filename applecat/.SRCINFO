@@ -19,6 +19,7 @@ pkgbase = applecat
 	optdepends = orca: screen reader
 	optdepends = xdg-utils: open links in the browser, and irc: links in AppleCat
 	optdepends = libsecret: keep the key for passwords in the keyring of the desktop
+	optdepends = alsa-lib: sounds without a sound server
 	optdepends = pipewire-audio: sounds
 	optdepends = libpulse: sounds without PipeWire, and choosing the device for them
 	optdepends = speech-dispatcher: the system's own voice

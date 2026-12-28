@@ -76,6 +76,7 @@ package_applecat-git() {
                 'orca: screen reader'
                 'xdg-utils: open links in the browser, and irc: links in AppleCat'
                 'libsecret: keep the key for passwords in the keyring of the desktop'
+                'alsa-lib: sounds without a sound server'
                 'pipewire-audio: sounds'
                 'libpulse: sounds without PipeWire, and choosing the device for them'
                 "speech-dispatcher: the system's own voice"
@@ -93,6 +94,7 @@ package_applecat-cli-git() {
                 'wl-clipboard: copy on Wayland'
                 'xclip: copy on X11'
                 'libsecret: keep the key for passwords in the keyring of the desktop'
+                'alsa-lib: sounds without a sound server'
                 'pipewire-audio: sounds'
                 'libpulse: sounds without PipeWire, and choosing the device for them'
                 "speech-dispatcher: the system's own voice"
