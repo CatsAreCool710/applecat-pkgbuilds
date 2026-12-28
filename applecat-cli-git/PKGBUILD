@@ -74,5 +74,10 @@ check() {
 }
 
 package() {
-    DESTDIR="$pkgdir" "$srcdir/applecat.linux/artifacts/applecat-cli/install.sh" /usr
+    cd applecat.linux/artifacts/applecat-cli
+    find usr -type f -exec install -Dm644 {} "$pkgdir/{}" \;
+    install -Dm755 usr/lib/applecat-cli/applecat-cli "$pkgdir/usr/lib/applecat-cli/applecat-cli"
+    install -d "$pkgdir/usr/bin" "$pkgdir/usr/share/licenses"
+    ln -s ../lib/applecat-cli/applecat-cli "$pkgdir/usr/bin/applecat-cli"
+    ln -s ../../lib/applecat-cli/Licenses "$pkgdir/usr/share/licenses/applecat-cli"
 }

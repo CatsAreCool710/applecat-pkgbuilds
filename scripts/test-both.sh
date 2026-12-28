@@ -12,11 +12,11 @@ describe() (
     source "$1/PKGBUILD"
     if declare -F "package_$2" >/dev/null; then
         # Only what it sets counts here, not what it installs.
-        eval "$(declare -f "package_$2" | sed '/DESTDIR=/s/.*/:;/')"
-        install=$(sed -n "/^package_$2()/,/^}/p" "$1/PKGBUILD" | grep DESTDIR=)
+        eval "$(declare -f "package_$2" | sed '/^ *cd /,$d'; echo '}')"
+        install=$(sed -n "/^package_$2()/,/^}/p" "$1/PKGBUILD" | sed -n '/^ *cd /,$p')
         "package_$2"
     else
-        install=$(sed -n '/^package()/,/^}/p' "$1/PKGBUILD" | grep DESTDIR=)
+        install=$(sed -n '/^package()/,/^}/p' "$1/PKGBUILD" | sed -n '/^ *cd /,$p')
     fi
     printf '%s\n' "$pkgver" "$pkgrel" "$pkgdesc" "$url" "${arch[*]}" "${license[*]}" "${options[*]}" \
         "${depends[*]}" "${optdepends[*]}" "${provides[*]}" "${conflicts[*]}" "$install"

@@ -34,5 +34,10 @@ sha256sums_x86_64=('000000000000000000000000000000000000000000000000000000000000
 sha256sums_aarch64=('0000000000000000000000000000000000000000000000000000000000000000')
 
 package() {
-    DESTDIR="$pkgdir" "$srcdir/applecat-cli-$_version-linux-$CARCH/install.sh" /usr
+    cd "applecat-cli-$_version-linux-$CARCH"
+    find usr -type f -exec install -Dm644 {} "$pkgdir/{}" \;
+    install -Dm755 usr/lib/applecat-cli/applecat-cli "$pkgdir/usr/lib/applecat-cli/applecat-cli"
+    install -d "$pkgdir/usr/bin" "$pkgdir/usr/share/licenses"
+    ln -s ../lib/applecat-cli/applecat-cli "$pkgdir/usr/bin/applecat-cli"
+    ln -s ../../lib/applecat-cli/Licenses "$pkgdir/usr/share/licenses/applecat-cli"
 }

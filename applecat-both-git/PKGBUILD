@@ -83,7 +83,12 @@ package_applecat-git() {
                 'libotr: Off-the-Record encryption')
     provides=("applecat=${pkgver%%.r*}")
     conflicts=('applecat')
-    DESTDIR="$pkgdir" "$srcdir/applecat.linux/artifacts/applecat/install.sh" /usr
+    cd applecat.linux/artifacts/applecat
+    find usr -type f -exec install -Dm644 {} "$pkgdir/{}" \;
+    install -Dm755 usr/lib/applecat/applecat "$pkgdir/usr/lib/applecat/applecat"
+    install -d "$pkgdir/usr/bin" "$pkgdir/usr/share/licenses"
+    ln -s ../lib/applecat/applecat "$pkgdir/usr/bin/applecat"
+    ln -s ../../lib/applecat/Licenses "$pkgdir/usr/share/licenses/applecat"
 }
 
 package_applecat-cli-git() {
@@ -101,5 +106,10 @@ package_applecat-cli-git() {
                 'libotr: Off-the-Record encryption')
     provides=("applecat-cli=${pkgver%%.r*}")
     conflicts=('applecat-cli')
-    DESTDIR="$pkgdir" "$srcdir/applecat.linux/artifacts/applecat-cli/install.sh" /usr
+    cd applecat.linux/artifacts/applecat-cli
+    find usr -type f -exec install -Dm644 {} "$pkgdir/{}" \;
+    install -Dm755 usr/lib/applecat-cli/applecat-cli "$pkgdir/usr/lib/applecat-cli/applecat-cli"
+    install -d "$pkgdir/usr/bin" "$pkgdir/usr/share/licenses"
+    ln -s ../lib/applecat-cli/applecat-cli "$pkgdir/usr/bin/applecat-cli"
+    ln -s ../../lib/applecat-cli/Licenses "$pkgdir/usr/share/licenses/applecat-cli"
 }
