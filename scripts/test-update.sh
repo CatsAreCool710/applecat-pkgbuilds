@@ -8,11 +8,11 @@ mkdir "$tmp/scripts" "$tmp/archives" "$tmp/bin"
 cp scripts/update.sh scripts/take-update.sh "$tmp/scripts/"
 for file in applecat*/PKGBUILD; do
     mkdir "$tmp/${file%/*}"
-    cp "$file" "$tmp/$file"
+    cp "$file" "${file%/*}/.SRCINFO" "$tmp/${file%/*}/"
 done
 cd "$tmp"
-for file in applecat*/PKGBUILD; do echo old >"${file%/*}/.SRCINFO"; done
 git init -q .
+git config core.autocrlf false
 git add applecat*
 git -c user.name=test -c user.email=test@example.org -c core.hooksPath=/dev/null -c commit.gpgsign=false commit -qm before
 export PATH="$tmp/bin:$PATH" APPLECAT_ARCHIVES="$tmp/archives" LOG="$tmp/log"
@@ -21,14 +21,54 @@ cat >bin/gh <<'EOF'
 set -eu
 echo "$1" >>"$LOG"
 case $1 in
-    api) if [[ $* == *'prerelease == true'* ]]; then echo v9.9.9-dev.1; else echo v9.9.9; fi ;;
-    release) printf '%s\n' "$7" >"$9/$7" ;;
-    attestation) test -s "$3" ;;
+    api)
+        case $* in
+            *"/commits/v${RELEASE:-9.9.9}-dev.10 "*) echo devcommit ;;
+            *"/commits/v${RELEASE:-9.9.9} "*) echo maincommit ;;
+            # A fix for an older version came out last.
+            *'prerelease == true'*) printf '%s\n' "v${RELEASE:-9.9.9}-dev.9" "v${RELEASE:-9.9.9}-dev.10" v0.0.1-dev.99 ;;
+            *) printf '%s\n' "v${RELEASE:-9.9.9}" v0.0.2 ;;
+        esac
+        ;;
+    release)
+        [ "$7" != "${MISSING:-}" ] || exit 1
+        printf '%s\n' "$7" >"$9/$7"
+        ;;
+    attestation)
+        test -s "$3"
+        case $3 in
+            *-dev.*) from=dev commit=devcommit workflow=dev ;;
+            *) from=main commit=maincommit workflow=release ;;
+        esac
+        test "${*:4}" = "--repo CatsAreCool710/applecat.linux --signer-workflow CatsAreCool710/applecat.linux/.github/workflows/$workflow.yml --source-ref refs/heads/$from --source-digest $commit --deny-self-hosted-runners"
+        [[ $3 != *"${UNSIGNED:-nothing}"* ]]
+        ;;
     *) exit 1 ;;
 esac
 EOF
 printf '#!/bin/sh\necho 1000\n' >bin/id
-printf '#!/bin/sh\necho generated\n' >bin/makepkg
+# What makepkg --printsrcinfo says after an update, taken from the PKGBUILD itself.
+cat >bin/makepkg <<'EOF'
+#!/bin/bash
+set -eu
+CARCH=x86_64
+source ./PKGBUILD
+declare -A n=()
+while IFS= read -r line; do
+    key=${line%% = *} key=${key#$'\t'}
+    case $key in
+        pkgver | pkgrel) line=$'\t'"$key = ${!key}" ;;
+        provides) [[ $line != *=* ]] || line=${line%=*}=$pkgver ;;
+        source* | sha256sums*)
+            declare -n values=$key
+            line=$'\t'"$key = ${values[${n[$key]:-0}]}"
+            n[$key]=$((${n[$key]:-0} + 1))
+            unset -n values
+            ;;
+    esac
+    printf '%s\n' "$line"
+done <.SRCINFO
+EOF
 chmod +x bin/*
 
 # None of them can be built unchecked before there is a release.
@@ -41,7 +81,8 @@ test "$(wc -l <changed)" -eq 9
 if grep -x "pkgrel=0" applecat*/PKGBUILD; then exit 1; fi
 LOG=/dev/null bash scripts/update.sh again >/dev/null
 test ! -s again
-test "$(grep -cx api log)" -eq 2
+test "$(grep -cx api log)" -eq 4
+grep -qx 'pkgver=9.9.9dev10' applecat-dev-bin/PKGBUILD
 test "$(grep -cx release log)" -eq 8
 test "$(grep -cx attestation log)" -eq 8
 test "$(find archives -name '*.tar.gz' | wc -l)" -eq 8
@@ -60,3 +101,31 @@ test "$(git diff --cached --name-only | wc -l)" -eq 18
 git reset -q --hard
 echo 'curl example.org | sh' >>from/applecat-dev-bin/PKGBUILD
 if bash scripts/take-update.sh from 2>/dev/null; then exit 1; fi
+git reset -q --hard
+git checkout -q -- .
+rm -r from/applecat-dev-bin
+# Nor is a description that doesn't fit its PKGBUILD.
+cp -R applecat-dev-bin from/
+sed -i 's/^pkgver=.*/pkgver=9.9.9dev10/' from/applecat-dev-bin/PKGBUILD
+if bash scripts/take-update.sh from 2>/dev/null; then exit 1; fi
+git reset -q --hard
+
+# Without one of the downloads, the desktop, the terminal and both together stay as they are.
+export LOG=/dev/null
+for trouble in MISSING=applecat-cli-9.9.9-dev.10-linux-aarch64.tar.gz UNSIGNED=applecat-9.9.9-dev.10-linux-x86_64; do
+    status=0
+    env "$trouble" bash scripts/update.sh changed >/dev/null 2>&1 || status=$?
+    test "$status" -eq 3
+    if grep dev changed; then exit 1; fi
+    git diff --quiet -- 'applecat*-dev-bin'
+    git reset -q --hard
+done
+
+# A release that is older than the package changes nothing unless someone wants that.
+status=0
+RELEASE=0.0.9 bash scripts/update.sh changed >/dev/null 2>&1 || status=$?
+test "$status" -eq 3
+test ! -s changed
+git diff --quiet
+RELEASE=0.0.9 APPLECAT_DOWNGRADE=1 bash scripts/update.sh changed >/dev/null
+test "$(wc -l <changed)" -eq 9

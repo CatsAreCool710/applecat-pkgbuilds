@@ -6,8 +6,8 @@
 #
 # For each folder: makepkg builds the package (installing what it needs),
 # namcap checks the PKGBUILD and the package and must report no errors,
-# pacman installs it, every program it installs must find all its
-# libraries (ldd) and the terminal ones must start (--version), and then
+# pacman installs it, every program and native library it installs must
+# find all its libraries (ldd) and the terminal ones must start (--version), and then
 # pacman removes it again, so the next package can conflict with it. For a
 # -bin package, the aarch64 downloads are fetched and checked against their
 # pinned checksums too; they are not run here.
@@ -75,10 +75,10 @@ for folder in "$@"; do
     files=$(pacman -Qlq "${names[@]}")
     missing=0
     while read -r file; do
-        [ -f "$file" ] && [ -x "$file" ] || continue
-        # What a library of .NET needs beside itself is found once .NET runs.
-        case $file in *.dll | *.so) continue ;; esac
-        if ldd "$file" | grep 'not found'; then
+        [ -f "$file" ] || continue
+        [ "$(head -c 4 "$file" | tr -d '\0')" = $'\x7fELF' ] || continue
+        # .NET finds its own libraries beside each other.
+        if LD_LIBRARY_PATH=$(dirname "$file") ldd "$file" 2>/dev/null | grep 'not found'; then
             echo "test-package: $file is missing libraries." >&2
             missing=1
         fi

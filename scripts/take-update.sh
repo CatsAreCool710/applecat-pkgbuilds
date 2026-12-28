@@ -6,10 +6,36 @@
 #
 # The job that may commit runs this and builds nothing itself. The files come
 # from one that did, so only a new version and new checksums are let through,
-# and only for packages that are here already.
+# and only for packages that are here already. The .SRCINFO has to say the
+# same as its PKGBUILD, which isn't run for that.
 set -euo pipefail
 from=$(realpath "$1")
 cd "$(dirname "$0")/.."
+
+# What the .SRCINFO of a folder is with the version and the checksums of its
+# PKGBUILD in it, going by the one that was here before.
+expected() {
+    local folder=$1 old new rel line value
+    local -A seen=()
+    old=$(git show "HEAD:$folder/PKGBUILD" | sed -n 's/^pkgver=//p')
+    new=$(sed -n 's/^pkgver=//p' "$folder/PKGBUILD")
+    rel=$(sed -n 's/^pkgrel=//p' "$folder/PKGBUILD")
+    while IFS= read -r line; do
+        case $line in
+            $'\tpkgver = '*) line=$'\tpkgver = '$new ;;
+            $'\tpkgrel = '*) line=$'\tpkgrel = '$rel ;;
+            $'\tprovides = '*"=$old") line=${line%="$old"}=$new ;;
+            $'\tsource'*) line=${line//"${old/dev/-dev.}"/"${new/dev/-dev.}"} ;;
+            $'\tsha256sums_'*)
+                value=${line%% = *}
+                value=${value#$'\t'}
+                seen[$value]=$((${seen[$value]:-0} + 1))
+                line=$'\t'$value' = '$(sed -n "s/^$value=(\(.*\))\$/\1/p" "$folder/PKGBUILD" | tr -d "'" | cut -d' ' -f"${seen[$value]}")
+                ;;
+        esac
+        printf '%s\n' "$line"
+    done < <(git show "HEAD:$folder/.SRCINFO")
+}
 
 for pkgbuild in applecat*/PKGBUILD; do
     folder=${pkgbuild%/*}
@@ -27,6 +53,10 @@ for pkgbuild in applecat*/PKGBUILD; do
         grep -vE "^[-+](pkgver=[0-9]+[.][0-9]+[.][0-9]+(dev[0-9]+)?|pkgrel=[0-9]+|sha256sums_(x86_64|aarch64)=[(]'[0-9a-f]{64}'( '[0-9a-f]{64}')?[)])\$" || true)
     if [ -n "$others" ]; then
         printf 'take-update: more than the version and the checksums changed in %s:\n%s\n' "$pkgbuild" "$others" >&2
+        exit 1
+    fi
+    if ! expected "$folder" | diff - "$folder/.SRCINFO" >&2; then
+        echo "take-update: $folder/.SRCINFO doesn't say the same as its PKGBUILD." >&2
         exit 1
     fi
 done
