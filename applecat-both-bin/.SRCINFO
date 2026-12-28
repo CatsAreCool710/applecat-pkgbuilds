@@ -1,7 +1,7 @@
 pkgbase = applecat-both-bin
 	pkgdesc = IRC client that works as well with a screen reader as without one (prebuilt)
 	pkgver = 0.1.0
-	pkgrel = 1
+	pkgrel = 0
 	url = https://github.com/CatsAreCool710/applecat.linux
 	arch = x86_64
 	arch = aarch64
@@ -19,12 +19,12 @@ pkgbase = applecat-both-bin
 	options = !debug
 	source_x86_64 = https://github.com/CatsAreCool710/applecat.linux/releases/download/v0.1.0/applecat-0.1.0-linux-x86_64.tar.gz
 	source_x86_64 = https://github.com/CatsAreCool710/applecat.linux/releases/download/v0.1.0/applecat-cli-0.1.0-linux-x86_64.tar.gz
-	sha256sums_x86_64 = SKIP
-	sha256sums_x86_64 = SKIP
+	sha256sums_x86_64 = 0000000000000000000000000000000000000000000000000000000000000000
+	sha256sums_x86_64 = 0000000000000000000000000000000000000000000000000000000000000000
 	source_aarch64 = https://github.com/CatsAreCool710/applecat.linux/releases/download/v0.1.0/applecat-0.1.0-linux-aarch64.tar.gz
 	source_aarch64 = https://github.com/CatsAreCool710/applecat.linux/releases/download/v0.1.0/applecat-cli-0.1.0-linux-aarch64.tar.gz
-	sha256sums_aarch64 = SKIP
-	sha256sums_aarch64 = SKIP
+	sha256sums_aarch64 = 0000000000000000000000000000000000000000000000000000000000000000
+	sha256sums_aarch64 = 0000000000000000000000000000000000000000000000000000000000000000
 
 pkgname = applecat-bin
 	pkgdesc = IRC client for the desktop that works as well with a screen reader as without one (prebuilt)

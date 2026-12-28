@@ -10,8 +10,9 @@
 # made by the project's own CI from its own repository, on GitHub's
 # runners, from the branch the channel is published from) before pinning
 # its checksum, for both x86_64 and aarch64. It sets pkgver, resets pkgrel
-# to 1 and writes .SRCINFO again. The -git packages need nothing: their
-# version comes from the commit they build.
+# to 1 and writes .SRCINFO again. A package whose pkgrel is 0 waits for
+# its first release, and its checksums are zeros, which nothing has. The
+# -git packages need nothing: their version comes from the commit they build.
 #
 #   scripts/update.sh [CHANGED]
 #
@@ -117,7 +118,7 @@ while read -r -u 3 folder channel kind downloads; do
     version=${tag#v}
     new=$(pkgver_of "$tag")
     old=$(sed -n 's/^pkgver=//p' "$pkgbuild")
-    if [ "$new" = "$old" ] && ! grep -q "^sha256sums_.*SKIP" "$pkgbuild"; then
+    if [ "$new" = "$old" ] && ! grep -qx "pkgrel=0" "$pkgbuild"; then
         echo "$folder: $new is current."
         continue
     fi

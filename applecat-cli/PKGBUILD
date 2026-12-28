@@ -4,7 +4,7 @@
 
 pkgname=applecat-cli
 pkgver=0.1.0
-pkgrel=1
+pkgrel=0
 pkgdesc='IRC client for the terminal that works as well with a screen reader as without one'
 arch=('x86_64' 'aarch64')
 url='https://github.com/CatsAreCool710/applecat.linux'

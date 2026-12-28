@@ -1,7 +1,7 @@
 pkgbase = applecat
 	pkgdesc = IRC client for the desktop that works as well with a screen reader as without one
 	pkgver = 0.1.0
-	pkgrel = 1
+	pkgrel = 0
 	url = https://github.com/CatsAreCool710/applecat.linux
 	arch = x86_64
 	arch = aarch64

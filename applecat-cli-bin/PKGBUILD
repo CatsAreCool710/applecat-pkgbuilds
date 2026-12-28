@@ -6,7 +6,7 @@
 
 pkgname=applecat-cli-bin
 pkgver=0.1.0
-pkgrel=1
+pkgrel=0
 pkgdesc='IRC client for the terminal that works as well with a screen reader as without one (prebuilt)'
 arch=('x86_64' 'aarch64')
 url='https://github.com/CatsAreCool710/applecat.linux'
@@ -30,8 +30,8 @@ _version=$pkgver
 _from=$url/releases/download/v$_version
 source_x86_64=("$_from/applecat-cli-$_version-linux-x86_64.tar.gz")
 source_aarch64=("$_from/applecat-cli-$_version-linux-aarch64.tar.gz")
-sha256sums_x86_64=('SKIP')
-sha256sums_aarch64=('SKIP')
+sha256sums_x86_64=('0000000000000000000000000000000000000000000000000000000000000000')
+sha256sums_aarch64=('0000000000000000000000000000000000000000000000000000000000000000')
 
 package() {
     DESTDIR="$pkgdir" "$srcdir/applecat-cli-$_version-linux-$CARCH/install.sh" /usr
