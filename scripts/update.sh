@@ -4,7 +4,7 @@
 #   *-bin       the newest stable release's Linux downloads
 #   *-dev-bin   the newest dev pre-release's Linux downloads
 #   applecat, applecat-cli, applecat-both
-#               the newest stable release's tag, built from source
+#               the commit of the newest stable release, built from source
 #
 # For a download, it checks GitHub's build attestation (the download was
 # made by the workflow that publishes the channel, from the commit that
@@ -12,7 +12,8 @@
 # both x86_64 and aarch64. The desktop, the terminal and both together
 # move to a release only when all of its downloads check out. It sets pkgver, resets pkgrel
 # to 1 and writes .SRCINFO again. A package whose pkgrel is 0 waits for
-# its first release, and its checksums are zeros, which nothing has. The
+# its first release, and its checksums or its commit are zeros, which
+# nothing has. The
 # -git packages need nothing: their version comes from the commit they build.
 #
 #   scripts/update.sh [CHANGED]
@@ -150,10 +151,16 @@ while read -r -u 3 folder channel kind downloads; do
         continue
     fi
 
-    if [ "$kind" = bin ]; then
-        if [[ ! -v commits[$channel] ]]; then
-            commits[$channel]=$(gh api "repos/$repository/commits/$tag" --jq .sha) || exit 1
+    if [[ ! -v commits[$channel] ]]; then
+        commits[$channel]=$(gh api "repos/$repository/commits/$tag" --jq .sha) || exit 1
+        if [[ ! ${commits[$channel]} =~ ^[0-9a-f]{40}$ ]]; then
+            echo "update: GitHub doesn't say which commit $tag is." >&2
+            exit 1
         fi
+    fi
+    if [ "$kind" = source ]; then
+        sed -i "s/^_commit=.*/_commit=${commits[$channel]}/" "$pkgbuild"
+    else
         if ! is_whole "$tag" "$channel"; then
             echo "$folder: left at $old, since $tag's downloads are not all there and attested." >&2
             status=3

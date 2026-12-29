@@ -25,7 +25,10 @@ checkdepends=('libotr' 'readline')
 options=('!strip' '!debug')
 # GitHub's own archives leave out the libraries, so they come from git, and prepare() puts
 # them where the program looks for them.
-source=("git+$url.git#tag=v$pkgver"
+# What the release was made from. A tag can be moved to something else, and this can't. It names
+# the commits of the two libraries, which prepare() takes.
+_commit=0000000000000000000000000000000000000000
+source=("git+$url.git#commit=$_commit"
         'git+https://github.com/CatsAreCool710/applecat.core.git'
         'git+https://github.com/CatsAreCool710/applecat.irc.git')
 sha256sums=('SKIP' 'SKIP' 'SKIP')

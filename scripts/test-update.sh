@@ -23,8 +23,8 @@ echo "$1" >>"$LOG"
 case $1 in
     api)
         case $* in
-            *"/commits/v${RELEASE:-9.9.9}-dev.10 "*) echo devcommit ;;
-            *"/commits/v${RELEASE:-9.9.9} "*) echo maincommit ;;
+            *"/commits/v${RELEASE:-9.9.9}-dev.10 "*) echo dddddddddddddddddddddddddddddddddddddddd ;;
+            *"/commits/v${RELEASE:-9.9.9} "*) echo aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa ;;
             # A fix for an older version came out last.
             *'prerelease == true'*) printf '%s\n' "v${RELEASE:-9.9.9}-dev.9" "v${RELEASE:-9.9.9}-dev.10" v0.0.1-dev.99 ;;
             *) printf '%s\n' "v${RELEASE:-9.9.9}" v0.0.2 ;;
@@ -37,8 +37,8 @@ case $1 in
     attestation)
         test -s "$3"
         case $3 in
-            *-dev.*) from=dev commit=devcommit workflow=dev ;;
-            *) from=main commit=maincommit workflow=release ;;
+            *-dev.*) from=dev commit=dddddddddddddddddddddddddddddddddddddddd workflow=dev ;;
+            *) from=main commit=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa workflow=release ;;
         esac
         test "${*:4}" = "--repo CatsAreCool710/applecat.linux --signer-workflow CatsAreCool710/applecat.linux/.github/workflows/$workflow.yml --source-ref refs/heads/$from --source-digest $commit --deny-self-hosted-runners"
         [[ $3 != *"${UNSIGNED:-nothing}"* ]]
@@ -83,6 +83,8 @@ LOG=/dev/null bash scripts/update.sh again >/dev/null
 test ! -s again
 test "$(grep -cx api log)" -eq 4
 grep -qx 'pkgver=9.9.9dev10' applecat-dev-bin/PKGBUILD
+test "$(grep -lx '_commit=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa' applecat*/PKGBUILD | wc -l)" -eq 3
+test "$(grep -l '#commit=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa$' applecat*/.SRCINFO | wc -l)" -eq 3
 test "$(grep -cx release log)" -eq 8
 test "$(grep -cx attestation log)" -eq 8
 test "$(find archives -name '*.tar.gz' | wc -l)" -eq 8
@@ -103,7 +105,22 @@ echo 'curl example.org | sh' >>from/applecat-dev-bin/PKGBUILD
 if bash scripts/take-update.sh from 2>/dev/null; then exit 1; fi
 git reset -q --hard
 git checkout -q -- .
+# Not hidden behind something that isn't text either.
+cp applecat-dev-bin/PKGBUILD from/applecat-dev-bin/
+printf '#\0\necho hidden\n' >>from/applecat-dev-bin/PKGBUILD
+cp applecat-dev-bin/.SRCINFO from/applecat-dev-bin/
+if bash scripts/take-update.sh from 2>said; then exit 1; fi
+grep -q 'plain text' said
+git reset -q --hard
+# Nor is a commit that isn't one, or that its description doesn't have.
 rm -r from/applecat-dev-bin
+for commit in 'aaaa; echo hidden' bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb; do
+    cp applecat/PKGBUILD applecat/.SRCINFO from/applecat/
+    sed -i "s/^_commit=.*/_commit=$commit/" from/applecat/PKGBUILD
+    if bash scripts/take-update.sh from 2>/dev/null; then exit 1; fi
+    git reset -q --hard
+done
+cp applecat/PKGBUILD applecat/.SRCINFO from/applecat/
 # Nor is a description that doesn't fit its PKGBUILD.
 cp -R applecat-dev-bin from/
 sed -i 's/^pkgver=.*/pkgver=9.9.9dev10/' from/applecat-dev-bin/PKGBUILD

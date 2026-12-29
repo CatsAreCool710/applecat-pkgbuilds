@@ -27,7 +27,7 @@ pkgbase = applecat
 	optdepends = libotr: Off-the-Record encryption
 	options = !strip
 	options = !debug
-	source = git+https://github.com/CatsAreCool710/applecat.linux.git#tag=v0.1.0
+	source = git+https://github.com/CatsAreCool710/applecat.linux.git#commit=0000000000000000000000000000000000000000
 	source = git+https://github.com/CatsAreCool710/applecat.core.git
 	source = git+https://github.com/CatsAreCool710/applecat.irc.git
 	sha256sums = SKIP
