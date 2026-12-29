@@ -1,6 +1,6 @@
 pkgbase = applecat-cli-dev-bin
 	pkgdesc = IRC client for the terminal that works as well with a screen reader as without one (prebuilt development build)
-	pkgver = 0.1.0dev156
+	pkgver = 0.1.0dev158
 	pkgrel = 1
 	url = https://github.com/CatsAreCool710/applecat.linux
 	arch = x86_64
@@ -22,13 +22,13 @@ pkgbase = applecat-cli-dev-bin
 	optdepends = libpulse: sounds without PipeWire, and choosing the device for them
 	optdepends = speech-dispatcher: the fallback voice, for when no screen reader runs
 	optdepends = libotr: Off-the-Record encryption
-	provides = applecat-cli=0.1.0dev156
+	provides = applecat-cli=0.1.0dev158
 	conflicts = applecat-cli
 	options = !strip
 	options = !debug
-	source_x86_64 = https://github.com/CatsAreCool710/applecat.linux/releases/download/v0.1.0-dev.156/applecat-cli-0.1.0-dev.156-linux-x86_64.tar.gz
-	sha256sums_x86_64 = 48f3794b37cb654a0cb3d11dd8da31cafa7d4cd75806063a51d4c654c5fdfde0
-	source_aarch64 = https://github.com/CatsAreCool710/applecat.linux/releases/download/v0.1.0-dev.156/applecat-cli-0.1.0-dev.156-linux-aarch64.tar.gz
-	sha256sums_aarch64 = fa5316ad58248f2676626f58ea8e97375dc78fbf2b9dcea5a911bc0db3b9d963
+	source_x86_64 = https://github.com/CatsAreCool710/applecat.linux/releases/download/v0.1.0-dev.158/applecat-cli-0.1.0-dev.158-linux-x86_64.tar.gz
+	sha256sums_x86_64 = 54e8df00691685f2bc2d4268559c4774c7f82b75c281c56cb0c97d3cf76efa6e
+	source_aarch64 = https://github.com/CatsAreCool710/applecat.linux/releases/download/v0.1.0-dev.158/applecat-cli-0.1.0-dev.158-linux-aarch64.tar.gz
+	sha256sums_aarch64 = 7b843fc09f933a75ac70a6170b3057ee299806fb1a8d3b971d69f313a1f89b78
 
 pkgname = applecat-cli-dev-bin
