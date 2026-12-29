@@ -11,6 +11,7 @@ pkgbase = applecat-both
 	makedepends = git
 	makedepends = dotnet-runtime-11.0
 	makedepends = gtk4
+	makedepends = webkitgtk-6.0
 	makedepends = glib2
 	makedepends = hicolor-icon-theme
 	makedepends = glibc
