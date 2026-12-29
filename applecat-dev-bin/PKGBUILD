@@ -6,7 +6,7 @@
 # here, which the update workflow writes only when the signature of the build checks out.
 
 pkgname=applecat-dev-bin
-pkgver=0.1.0dev152
+pkgver=0.1.0dev156
 pkgrel=1
 pkgdesc='IRC client for the desktop that works as well with a screen reader as without one (prebuilt development build)'
 arch=('x86_64' 'aarch64')
@@ -31,8 +31,8 @@ _version=${pkgver/dev/-dev.}
 _from=$url/releases/download/v$_version
 source_x86_64=("$_from/applecat-$_version-linux-x86_64.tar.gz")
 source_aarch64=("$_from/applecat-$_version-linux-aarch64.tar.gz")
-sha256sums_x86_64=('18d6132922c007591bae50610cf5d298acaf20ec8f4ae6dbcce2ff0086c65b5e')
-sha256sums_aarch64=('7b65a88746ab9d4551b658c8e9964d8580cd261bacb531a02d1f76ed3ffcabf0')
+sha256sums_x86_64=('4ec8a004c6db290bb141d28487e42dbd12dc1fba9641a30669313ec59efd26e4')
+sha256sums_aarch64=('9bc31fee2c4c3fd5ea6de483f9565459f8a53811991a2413a2b5ab5b708384f0')
 
 package() {
     cd "applecat-$_version-linux-$CARCH"
