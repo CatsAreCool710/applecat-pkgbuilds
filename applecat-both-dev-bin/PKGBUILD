@@ -39,14 +39,13 @@ sha256sums_aarch64=('bc24fc27af96f9f7342d4fb3f3df566af9921d642a54724ef30860e0491
 
 package_applecat-dev-bin() {
     pkgdesc='IRC client for the desktop that works as well with a screen reader as without one (prebuilt development build)'
-    depends=('icu' 'openssl' 'libgcc' 'libstdc++' 'gtk4' 'webkitgtk-6.0' 'glib2' 'hicolor-icon-theme' 'glibc')
+    depends=('icu' 'openssl' 'libgcc' 'libstdc++' 'gtk4' 'webkitgtk-6.0' 'glib2' 'hicolor-icon-theme' 'sox' 'glibc')
     optdepends=('applecat-cli: the same in a terminal'
                 'orca: screen reader'
                 'xdg-utils: open links in the browser, and irc: links in AppleCat'
                 'libsecret: keep the key for passwords in the keyring of the desktop'
                 'alsa-lib: sounds without a sound server'
-                'pipewire-audio: sounds'
-                'libpulse: sounds without PipeWire, and choosing the device for them'
+                'libpulse: sounds through PipeWire or PulseAudio, and choosing the device for them'
                 "speech-dispatcher: the fallback voice, for when no screen reader runs"
                 'libotr: Off-the-Record encryption')
     provides=("applecat=$pkgver")
@@ -61,15 +60,14 @@ package_applecat-dev-bin() {
 
 package_applecat-cli-dev-bin() {
     pkgdesc='IRC client for the terminal that works as well with a screen reader as without one (prebuilt development build)'
-    depends=('icu' 'openssl' 'libgcc' 'libstdc++' 'readline' 'glibc')
+    depends=('icu' 'openssl' 'libgcc' 'libstdc++' 'readline' 'sox' 'glibc')
     optdepends=('applecat: the same for the desktop'
                 'xdg-utils: open links in the browser'
                 'wl-clipboard: copy on Wayland'
                 'xclip: copy on X11'
                 'libsecret: keep the key for passwords in the keyring of the desktop'
                 'alsa-lib: sounds without a sound server'
-                'pipewire-audio: sounds'
-                'libpulse: sounds without PipeWire, and choosing the device for them'
+                'libpulse: sounds through PipeWire or PulseAudio, and choosing the device for them'
                 "speech-dispatcher: the fallback voice, for when no screen reader runs"
                 'libotr: Off-the-Record encryption')
     provides=("applecat-cli=$pkgver")

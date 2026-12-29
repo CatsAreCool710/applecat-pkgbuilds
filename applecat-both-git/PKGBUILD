@@ -72,14 +72,13 @@ check() {
 
 package_applecat-git() {
     pkgdesc='IRC client for the desktop that works as well with a screen reader as without one (dev branch)'
-    depends=('dotnet-runtime-11.0' 'gtk4' 'webkitgtk-6.0' 'glib2' 'hicolor-icon-theme' 'glibc')
+    depends=('dotnet-runtime-11.0' 'gtk4' 'webkitgtk-6.0' 'glib2' 'hicolor-icon-theme' 'sox' 'glibc')
     optdepends=('applecat-cli: the same in a terminal'
                 'orca: screen reader'
                 'xdg-utils: open links in the browser, and irc: links in AppleCat'
                 'libsecret: keep the key for passwords in the keyring of the desktop'
                 'alsa-lib: sounds without a sound server'
-                'pipewire-audio: sounds'
-                'libpulse: sounds without PipeWire, and choosing the device for them'
+                'libpulse: sounds through PipeWire or PulseAudio, and choosing the device for them'
                 "speech-dispatcher: the fallback voice, for when no screen reader runs"
                 'libotr: Off-the-Record encryption')
     provides=("applecat=${pkgver%%.r*}")
@@ -94,15 +93,14 @@ package_applecat-git() {
 
 package_applecat-cli-git() {
     pkgdesc='IRC client for the terminal that works as well with a screen reader as without one (dev branch)'
-    depends=('dotnet-runtime-11.0' 'readline' 'glibc')
+    depends=('dotnet-runtime-11.0' 'readline' 'sox' 'glibc')
     optdepends=('applecat: the same for the desktop'
                 'xdg-utils: open links in the browser'
                 'wl-clipboard: copy on Wayland'
                 'xclip: copy on X11'
                 'libsecret: keep the key for passwords in the keyring of the desktop'
                 'alsa-lib: sounds without a sound server'
-                'pipewire-audio: sounds'
-                'libpulse: sounds without PipeWire, and choosing the device for them'
+                'libpulse: sounds through PipeWire or PulseAudio, and choosing the device for them'
                 "speech-dispatcher: the fallback voice, for when no screen reader runs"
                 'libotr: Off-the-Record encryption')
     provides=("applecat-cli=${pkgver%%.r*}")
