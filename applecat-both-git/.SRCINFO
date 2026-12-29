@@ -16,6 +16,7 @@ pkgbase = applecat-both-git
 	makedepends = hicolor-icon-theme
 	makedepends = glibc
 	makedepends = readline
+	makedepends = sox
 	options = !strip
 	options = !debug
 	source = git+https://github.com/CatsAreCool710/applecat.linux.git#branch=dev

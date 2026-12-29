@@ -20,7 +20,8 @@ makedepends=('dotnet-sdk-11.0'
              'glib2'
              'hicolor-icon-theme'
              'glibc'
-             'readline')
+             'readline'
+             'sox')
 checkdepends=('libotr')
 # .NET's files stay as they were built.
 options=('!strip' '!debug')

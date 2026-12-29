@@ -22,7 +22,8 @@ makedepends=('icu'
              'glib2'
              'hicolor-icon-theme'
              'glibc'
-             'readline')
+             'readline'
+             'sox')
 # .NET's files stay as they were built.
 options=('!strip' '!debug')
 _version=$pkgver
