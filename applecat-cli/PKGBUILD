@@ -11,7 +11,7 @@ url='https://github.com/CatsAreCool710/applecat.linux'
 license=('GPL-3.0-or-later')
 # libsox is linked to all that follows 'sox' in this list, and doesn't load without any of it. Its
 # package calls most of that optional.
-depends=('dotnet-runtime-11.0' 'readline' 'glibc'
+depends=('dotnet-runtime-11.0' 'sqlite' 'readline' 'glibc'
          'sox' 'alsa-lib' 'fftw' 'flac' 'lame' 'libebur128' 'libogg' 'libpulse' 'libsndfile'
          'libvorbis' 'opencore-amr' 'sndio' 'speexdsp')
 optdepends=('applecat: the same for the desktop'

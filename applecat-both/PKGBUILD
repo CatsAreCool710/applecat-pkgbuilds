@@ -15,6 +15,7 @@ license=('GPL-3.0-or-later')
 makedepends=('dotnet-sdk-11.0'
              'git'
              'dotnet-runtime-11.0'
+             'sqlite'
              'gtk4'
              'webkitgtk-6.0'
              'glib2'
@@ -83,10 +84,11 @@ package_applecat() {
     pkgdesc='IRC client for the desktop that works as well with a screen reader as without one'
     # libsox is linked to all that follows 'sox' in this list, and doesn't load without any of it. Its
     # package calls most of that optional.
-    depends=('dotnet-runtime-11.0' 'gtk4' 'webkitgtk-6.0' 'glib2' 'hicolor-icon-theme' 'glibc'
+    depends=('dotnet-runtime-11.0' 'sqlite' 'gtk4' 'webkitgtk-6.0' 'glib2' 'hicolor-icon-theme' 'glibc'
              'sox' 'alsa-lib' 'fftw' 'flac' 'lame' 'libebur128' 'libogg' 'libpulse' 'libsndfile'
              'libvorbis' 'opencore-amr' 'sndio' 'speexdsp')
     optdepends=('applecat-cli: the same in a terminal'
+                'hunspell-en_us: check spelling in English, with other Hunspell dictionaries for other languages'
                 'orca: screen reader'
                 'xdg-utils: open links in the browser, and irc: links in AppleCat'
                 'libsecret: keep the key for passwords in the keyring of the desktop'
@@ -104,7 +106,7 @@ package_applecat-cli() {
     pkgdesc='IRC client for the terminal that works as well with a screen reader as without one'
     # libsox is linked to all that follows 'sox' in this list, and doesn't load without any of it. Its
     # package calls most of that optional.
-    depends=('dotnet-runtime-11.0' 'readline' 'glibc'
+    depends=('dotnet-runtime-11.0' 'sqlite' 'readline' 'glibc'
              'sox' 'alsa-lib' 'fftw' 'flac' 'lame' 'libebur128' 'libogg' 'libpulse' 'libsndfile'
              'libvorbis' 'opencore-amr' 'sndio' 'speexdsp')
     optdepends=('applecat: the same for the desktop'
