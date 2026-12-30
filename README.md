@@ -65,6 +65,8 @@ For another kind, use its folder instead, such as `applecat-both-git`. `makepkg 
 
 Those built on your computer need the .NET 11 SDK, which `makepkg` installs from Arch's own packages. It runs AppleCat's tests too. Arch Linux ARM may not have that SDK. Use the ready made ones there.
 
+The packages built on your computer use the system's .NET and SQLite. The ready made ones bring both.
+
 SoX plays the sounds. pacman lists what else AppleCat can use, such as `libpulse` or `alsa-lib` for the way sounds come out, `libsecret` for keeping passwords, and `speech-dispatcher` for the system's own voice.
 
 ## Updating

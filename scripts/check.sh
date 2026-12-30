@@ -15,6 +15,7 @@ cd "$(dirname "$0")/.."
 
 bash scripts/test-namcap.sh
 bash scripts/test-both.sh
+bash scripts/test-sqlite.sh
 bash scripts/test-update.sh
 
 missing=0

@@ -60,6 +60,7 @@ for folder in "$@"; do
         [ -f "$package" ] || continue
         packages+=("$package")
         bash scripts/namcap-check.sh "$package"
+        bsdtar -tf "$package" | bash scripts/sqlite-check.sh "$folder"
     done
     if [ "${#packages[@]}" != "${#names[@]}" ]; then
         echo "test-package: $folder made ${#packages[@]} packages rather than ${#names[@]}." >&2

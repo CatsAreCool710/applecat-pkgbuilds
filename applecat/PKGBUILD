@@ -9,7 +9,7 @@ pkgdesc='IRC client for the desktop that works as well with a screen reader as w
 arch=('x86_64' 'aarch64')
 url='https://github.com/CatsAreCool710/applecat.linux'
 license=('GPL-3.0-or-later')
-depends=('dotnet-runtime-11.0' 'gtk4' 'webkitgtk-6.0' 'glib2' 'hicolor-icon-theme' 'sox' 'glibc')
+depends=('dotnet-runtime-11.0' 'sqlite' 'gtk4' 'webkitgtk-6.0' 'glib2' 'hicolor-icon-theme' 'sox' 'glibc')
 optdepends=('applecat-cli: the same in a terminal'
             'hunspell-en_us: check spelling in English, with other Hunspell dictionaries for other languages'
             'orca: screen reader'

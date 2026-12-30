@@ -10,7 +10,7 @@ pkgdesc='IRC client for the terminal that works as well with a screen reader as 
 arch=('x86_64' 'aarch64')
 url='https://github.com/CatsAreCool710/applecat.linux'
 license=('GPL-3.0-or-later')
-depends=('dotnet-runtime-11.0' 'readline' 'sox' 'glibc')
+depends=('dotnet-runtime-11.0' 'sqlite' 'readline' 'sox' 'glibc')
 optdepends=('applecat: the same for the desktop'
             'xdg-utils: open links in the browser'
             'wl-clipboard: copy on Wayland'
