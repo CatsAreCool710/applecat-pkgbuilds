@@ -86,7 +86,7 @@ A `-git` package takes the newest commit whenever you run `makepkg`, without `gi
 
 GitHub builds them from every push to `dev` that passes AppleCat's tests, and from every release, on its own x86-64 and ARM computers. It signs which repository, workflow and commit made each one.
 
-A workflow here looks for new ones every few hours. It takes a download only when that signature says that AppleCat's own workflow for these made it, on GitHub's computers, from the commit that the release has and the right branch: `main` for releases, `dev` for development builds. The packages for the desktop, for the terminal and for both move on together, and never back to an older version by themselves. Then it writes the checksum into the PKGBUILD, and `makepkg` refuses any other file.
+A workflow here looks for new ones every few hours. It takes a download only when that signature says that AppleCat's own workflow for these made it, on GitHub's computers, from the commit that the release has and the right branch: `main` for releases, `dev` for development builds. The packages that are built from a release's source take its commit only when all of its downloads pass that. The packages for the desktop, for the terminal and for both move on together, and never back to an older version by themselves. Then it writes the checksum into the PKGBUILD, and `makepkg` refuses any other file.
 
 To check a download yourself, with the GitHub CLI:
 

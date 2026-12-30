@@ -24,7 +24,7 @@ case $1 in
     api)
         case $* in
             *"/commits/v${RELEASE:-9.9.9}-dev.10 "*) echo dddddddddddddddddddddddddddddddddddddddd ;;
-            *"/commits/v${RELEASE:-9.9.9} "*) echo aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa ;;
+            *"/commits/v${RELEASE:-9.9.9} "*) echo "${TAGGED:-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa}" ;;
             # A fix for an older version came out last.
             *'prerelease == true'*) printf '%s\n' "v${RELEASE:-9.9.9}-dev.9" "v${RELEASE:-9.9.9}-dev.10" v0.0.1-dev.99 ;;
             *) printf '%s\n' "v${RELEASE:-9.9.9}" v0.0.2 ;;
@@ -134,7 +134,19 @@ for trouble in MISSING=applecat-cli-9.9.9-dev.10-linux-aarch64.tar.gz UNSIGNED=a
     env "$trouble" bash scripts/update.sh changed >/dev/null 2>&1 || status=$?
     test "$status" -eq 3
     if grep dev changed; then exit 1; fi
-    git diff --quiet -- 'applecat*-dev-bin'
+    git diff --quiet -- 'applecat*-dev-bin/*'
+    git reset -q --hard
+done
+
+# The same for a release, and what is built from its source stays too: also when its tag names
+# another commit than the one that the downloads were made from.
+for trouble in MISSING=applecat-9.9.9-linux-aarch64.tar.gz UNSIGNED=applecat-cli-9.9.9-linux-x86_64 TAGGED=bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb; do
+    status=0
+    env "$trouble" bash scripts/update.sh changed >/dev/null 2>&1 || status=$?
+    test "$status" -eq 3
+    if grep -v dev changed; then exit 1; fi
+    test "$(wc -l <changed)" -eq 3
+    git diff --quiet -- . ':!applecat*-dev-bin/*'
     git reset -q --hard
 done
 
