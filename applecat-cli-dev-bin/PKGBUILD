@@ -12,14 +12,16 @@ pkgdesc='IRC client for the terminal that works as well with a screen reader as 
 arch=('x86_64' 'aarch64')
 url='https://github.com/CatsAreCool710/applecat.linux'
 license=('GPL-3.0-or-later')
-depends=('icu' 'openssl' 'libgcc' 'libstdc++' 'readline' 'sox' 'glibc')
+# libsox is linked to all that follows 'sox' in this list, and doesn't load without any of it. Its
+# package calls most of that optional.
+depends=('icu' 'openssl' 'libgcc' 'libstdc++' 'readline' 'glibc'
+         'sox' 'alsa-lib' 'fftw' 'flac' 'lame' 'libebur128' 'libogg' 'libpulse' 'libsndfile'
+         'libvorbis' 'opencore-amr' 'sndio' 'speexdsp')
 optdepends=('applecat: the same for the desktop'
             'xdg-utils: open links in the browser'
             'wl-clipboard: copy on Wayland'
             'xclip: copy on X11'
             'libsecret: keep the key for passwords in the keyring of the desktop'
-            'alsa-lib: sounds without a sound server'
-            'libpulse: sounds through PipeWire or PulseAudio, and choosing the device for them'
             "speech-dispatcher: the fallback voice, for when no screen reader runs"
             'libotr: Off-the-Record encryption')
 provides=("applecat-cli=$pkgver")

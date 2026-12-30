@@ -21,7 +21,19 @@ makedepends=('dotnet-sdk-11.0'
              'hicolor-icon-theme'
              'glibc'
              'readline'
-             'sox')
+             'sox'
+             'alsa-lib'
+             'fftw'
+             'flac'
+             'lame'
+             'libebur128'
+             'libogg'
+             'libpulse'
+             'libsndfile'
+             'libvorbis'
+             'opencore-amr'
+             'sndio'
+             'speexdsp')
 checkdepends=('libotr')
 # .NET's files stay as they were built.
 options=('!strip' '!debug')
@@ -69,13 +81,15 @@ check() {
 
 package_applecat() {
     pkgdesc='IRC client for the desktop that works as well with a screen reader as without one'
-    depends=('dotnet-runtime-11.0' 'gtk4' 'webkitgtk-6.0' 'glib2' 'hicolor-icon-theme' 'sox' 'glibc')
+    # libsox is linked to all that follows 'sox' in this list, and doesn't load without any of it. Its
+    # package calls most of that optional.
+    depends=('dotnet-runtime-11.0' 'gtk4' 'webkitgtk-6.0' 'glib2' 'hicolor-icon-theme' 'glibc'
+             'sox' 'alsa-lib' 'fftw' 'flac' 'lame' 'libebur128' 'libogg' 'libpulse' 'libsndfile'
+             'libvorbis' 'opencore-amr' 'sndio' 'speexdsp')
     optdepends=('applecat-cli: the same in a terminal'
                 'orca: screen reader'
                 'xdg-utils: open links in the browser, and irc: links in AppleCat'
                 'libsecret: keep the key for passwords in the keyring of the desktop'
-                'alsa-lib: sounds without a sound server'
-                'libpulse: sounds through PipeWire or PulseAudio, and choosing the device for them'
                 "speech-dispatcher: the fallback voice, for when no screen reader runs"
                 'libotr: Off-the-Record encryption')
     cd applecat.linux/artifacts/applecat
@@ -88,14 +102,16 @@ package_applecat() {
 
 package_applecat-cli() {
     pkgdesc='IRC client for the terminal that works as well with a screen reader as without one'
-    depends=('dotnet-runtime-11.0' 'readline' 'sox' 'glibc')
+    # libsox is linked to all that follows 'sox' in this list, and doesn't load without any of it. Its
+    # package calls most of that optional.
+    depends=('dotnet-runtime-11.0' 'readline' 'glibc'
+             'sox' 'alsa-lib' 'fftw' 'flac' 'lame' 'libebur128' 'libogg' 'libpulse' 'libsndfile'
+             'libvorbis' 'opencore-amr' 'sndio' 'speexdsp')
     optdepends=('applecat: the same for the desktop'
                 'xdg-utils: open links in the browser'
                 'wl-clipboard: copy on Wayland'
                 'xclip: copy on X11'
                 'libsecret: keep the key for passwords in the keyring of the desktop'
-                'alsa-lib: sounds without a sound server'
-                'libpulse: sounds through PipeWire or PulseAudio, and choosing the device for them'
                 "speech-dispatcher: the fallback voice, for when no screen reader runs"
                 'libotr: Off-the-Record encryption')
     cd applecat.linux/artifacts/applecat-cli

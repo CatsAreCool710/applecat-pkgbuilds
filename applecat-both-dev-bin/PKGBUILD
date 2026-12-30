@@ -25,7 +25,19 @@ makedepends=('icu'
              'hicolor-icon-theme'
              'glibc'
              'readline'
-             'sox')
+             'sox'
+             'alsa-lib'
+             'fftw'
+             'flac'
+             'lame'
+             'libebur128'
+             'libogg'
+             'libpulse'
+             'libsndfile'
+             'libvorbis'
+             'opencore-amr'
+             'sndio'
+             'speexdsp')
 # .NET's files stay as they were built.
 options=('!strip' '!debug')
 # Such as 0.1.0-dev.21 for 0.1.0dev21, which pacman sorts before 0.1.0, the release it leads to.
@@ -40,13 +52,15 @@ sha256sums_aarch64=('73c3ad0dc822ac88fc5882fd109316c044f54795831f8aae1417760e06b
 
 package_applecat-dev-bin() {
     pkgdesc='IRC client for the desktop that works as well with a screen reader as without one (prebuilt development build)'
-    depends=('icu' 'openssl' 'libgcc' 'libstdc++' 'gtk4' 'webkitgtk-6.0' 'glib2' 'hicolor-icon-theme' 'sox' 'glibc')
+    # libsox is linked to all that follows 'sox' in this list, and doesn't load without any of it. Its
+    # package calls most of that optional.
+    depends=('icu' 'openssl' 'libgcc' 'libstdc++' 'gtk4' 'webkitgtk-6.0' 'glib2' 'hicolor-icon-theme' 'glibc'
+             'sox' 'alsa-lib' 'fftw' 'flac' 'lame' 'libebur128' 'libogg' 'libpulse' 'libsndfile'
+             'libvorbis' 'opencore-amr' 'sndio' 'speexdsp')
     optdepends=('applecat-cli: the same in a terminal'
                 'orca: screen reader'
                 'xdg-utils: open links in the browser, and irc: links in AppleCat'
                 'libsecret: keep the key for passwords in the keyring of the desktop'
-                'alsa-lib: sounds without a sound server'
-                'libpulse: sounds through PipeWire or PulseAudio, and choosing the device for them'
                 "speech-dispatcher: the fallback voice, for when no screen reader runs"
                 'libotr: Off-the-Record encryption')
     provides=("applecat=$pkgver")
@@ -61,14 +75,16 @@ package_applecat-dev-bin() {
 
 package_applecat-cli-dev-bin() {
     pkgdesc='IRC client for the terminal that works as well with a screen reader as without one (prebuilt development build)'
-    depends=('icu' 'openssl' 'libgcc' 'libstdc++' 'readline' 'sox' 'glibc')
+    # libsox is linked to all that follows 'sox' in this list, and doesn't load without any of it. Its
+    # package calls most of that optional.
+    depends=('icu' 'openssl' 'libgcc' 'libstdc++' 'readline' 'glibc'
+             'sox' 'alsa-lib' 'fftw' 'flac' 'lame' 'libebur128' 'libogg' 'libpulse' 'libsndfile'
+             'libvorbis' 'opencore-amr' 'sndio' 'speexdsp')
     optdepends=('applecat: the same for the desktop'
                 'xdg-utils: open links in the browser'
                 'wl-clipboard: copy on Wayland'
                 'xclip: copy on X11'
                 'libsecret: keep the key for passwords in the keyring of the desktop'
-                'alsa-lib: sounds without a sound server'
-                'libpulse: sounds through PipeWire or PulseAudio, and choosing the device for them'
                 "speech-dispatcher: the fallback voice, for when no screen reader runs"
                 'libotr: Off-the-Record encryption')
     provides=("applecat-cli=$pkgver")
