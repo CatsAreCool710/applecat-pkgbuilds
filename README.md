@@ -106,7 +106,7 @@ For a release, it is `release.yml` and `refs/heads/main`.
 
 Before the workflow commits a change, it builds each package that changed in a clean Arch Linux, checks the PKGBUILD and the package with `namcap`, and installs it. Every program and native library has to find the libraries it needs, and every program has to say its version, the desktop version's without a window. The desktop version's menu entry, links and file type have to be known to the system. Then it is removed again.
 
-That Arch Linux is for x86-64. For ARM, only the downloads are checked: their signatures and checksums. GitHub starts the ARM programs once when it builds them.
+That Arch Linux is the image that `.github/arch/Dockerfile` names, with its date and checksum. Every run first brings all that is in it up to date. Once a month Dependabot offers a newer one. Take it, because pacman may not get along with one that is many months old. It is for x86-64. For ARM, only the downloads are checked: their signatures and checksums. GitHub starts the ARM programs once when it builds them.
 
 ## Versions
 
