@@ -1,0 +1,8 @@
+version: 2
+updates:
+  # The image of Arch Linux. There is a new one every week, and once a month is enough, as the
+  # workflows bring all that is in it up to date each time.
+  - package-ecosystem: docker
+    directory: /.github/arch
+    schedule:
+      interval: monthly

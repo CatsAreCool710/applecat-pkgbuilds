@@ -86,7 +86,7 @@ A `-git` package takes the newest commit whenever you run `makepkg`, without `gi
 
 GitHub builds them from every push to `dev` that passes AppleCat's tests, and from every release, on its own x86-64 and ARM computers. It signs which repository, workflow and commit made each one.
 
-A workflow here looks for new ones every few hours. It takes a download only when that signature says that AppleCat's own workflow for these made it, on GitHub's computers, from the commit that the release has and the right branch: `main` for releases, `dev` for development builds. The packages for the desktop, for the terminal and for both move on together, and never back to an older version by themselves. Then it writes the checksum into the PKGBUILD, and `makepkg` refuses any other file.
+A workflow here looks for new ones every few hours. It takes a download only when that signature says that AppleCat's own workflow for these made it, on GitHub's computers, from the commit that the release has and the right branch: `main` for releases, `dev` for development builds. The packages that are built from a release's source take its commit only when all of its downloads pass that. The packages for the desktop, for the terminal and for both move on together, and never back to an older version by themselves. Then it writes the checksum into the PKGBUILD, and `makepkg` refuses any other file.
 
 To check a download yourself, with the GitHub CLI:
 
@@ -106,7 +106,7 @@ For a release, it is `release.yml` and `refs/heads/main`.
 
 Before the workflow commits a change, it builds each package that changed in a clean Arch Linux, checks the PKGBUILD and the package with `namcap`, and installs it. Every program and native library has to find the libraries it needs, and every program has to say its version, the desktop version's without a window. The desktop version's menu entry, links and file type have to be known to the system. Then it is removed again.
 
-That Arch Linux is for x86-64. For ARM, only the downloads are checked: their signatures and checksums. GitHub starts the ARM programs once when it builds them.
+That Arch Linux is the image that `.github/arch/Dockerfile` names, with its date and checksum. Every run first brings all that is in it up to date. Once a month Dependabot offers a newer one. Take it, because pacman may not get along with one that is many months old. It is for x86-64. For ARM, only the downloads are checked: their signatures and checksums. GitHub starts the ARM programs once when it builds them.
 
 ## Versions
 

@@ -10,7 +10,8 @@
 # made by the workflow that publishes the channel, from the commit that
 # the release has, on GitHub's runners) before pinning its checksum, for
 # both x86_64 and aarch64. The desktop, the terminal and both together
-# move to a release only when all of its downloads check out. It sets pkgver, resets pkgrel
+# move to a release only when all of its downloads check out, also those
+# that are built from its source. It sets pkgver, resets pkgrel
 # to 1 and writes .SRCINFO again. A package whose pkgrel is 0 waits for
 # its first release, and its checksums or its commit are zeros, which
 # nothing has. The
@@ -158,14 +159,16 @@ while read -r -u 3 folder channel kind downloads; do
             exit 1
         fi
     fi
+    # What is built from source needs the downloads to check out too. They say that AppleCat's own
+    # workflow made the release from this commit, and on which branch.
+    if ! is_whole "$tag" "$channel"; then
+        echo "$folder: left at $old, since $tag's downloads are not all there and attested." >&2
+        status=3
+        continue
+    fi
     if [ "$kind" = source ]; then
         sed -i "s/^_commit=.*/_commit=${commits[$channel]}/" "$pkgbuild"
     else
-        if ! is_whole "$tag" "$channel"; then
-            echo "$folder: left at $old, since $tag's downloads are not all there and attested." >&2
-            status=3
-            continue
-        fi
         declare -A sums=()
         for arch in x86_64 aarch64; do
             sums[$arch]=""

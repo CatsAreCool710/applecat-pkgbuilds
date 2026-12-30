@@ -15,17 +15,42 @@ permissions:
   contents: read
 
 jobs:
+  arch:
+    name: Which Arch Linux
+    runs-on: ubuntu-latest
+    outputs:
+      image: ${{ steps.image.outputs.image }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # By its content, so nobody can change what a run gets.
+      - id: image
+        run: |
+          image=$(sed -n 's/^FROM //p' .github/arch/Dockerfile)
+          case $image in
+            archlinux:base-devel-*@sha256:*) echo "image=$image" >>"$GITHUB_OUTPUT" ;;
+            *)
+              echo "::error::.github/arch/Dockerfile names no image with its checksum."
+              exit 1
+              ;;
+          esac
+
   # scripts/check.sh with every tool it uses: secrets (gitleaks), the
   # scripts, and PKGBUILDs (shellcheck), the workflows
   # (actionlint), each .SRCINFO against its PKGBUILD, and the PKGBUILDs
   # (namcap).
   lint:
     name: Secrets, scripts, workflows and PKGBUILDs
+    needs: arch
     runs-on: ubuntu-latest
-    container: archlinux:base-devel
+    container: ${{ needs.arch.outputs.image }}
     steps:
       - name: Tools, and a user for makepkg
         run: |
+          # The image can be some weeks old, and Arch may have new packagers since.
+          pacman-key --init
+          pacman -Sy --noconfirm --needed archlinux-keyring
           pacman -Syu --noconfirm --needed git shellcheck actionlint gitleaks namcap
           useradd --create-home builder
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
