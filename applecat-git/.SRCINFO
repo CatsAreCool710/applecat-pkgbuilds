@@ -10,6 +10,7 @@ pkgbase = applecat-git
 	checkdepends = readline
 	makedepends = dotnet-sdk-11.0
 	makedepends = git
+	makedepends = python
 	depends = dotnet-runtime-11.0
 	depends = sqlite
 	depends = gtk4

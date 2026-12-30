@@ -9,6 +9,7 @@ pkgbase = applecat-both-git
 	checkdepends = libotr
 	makedepends = dotnet-sdk-11.0
 	makedepends = git
+	makedepends = python
 	makedepends = dotnet-runtime-11.0
 	makedepends = sqlite
 	makedepends = gtk4

@@ -8,6 +8,7 @@
 
 ### Changed
 
+- The packages from the newest commit need Python to build. It sorts What's new by development build.
 - The packages that are built on your computer use the system's SQLite, as they do its .NET.
 - The desktop packages name a spelling dictionary among what AppleCat can use.
 

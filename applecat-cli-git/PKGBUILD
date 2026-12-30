@@ -22,7 +22,7 @@ optdepends=('applecat: the same for the desktop'
             'libsecret: keep the key for passwords in the keyring of the desktop'
             "speech-dispatcher: the fallback voice, for when no screen reader runs"
             'libotr: Off-the-Record encryption')
-makedepends=('dotnet-sdk-11.0' 'git')
+makedepends=('dotnet-sdk-11.0' 'git' 'python')
 checkdepends=('libotr' 'readline')
 provides=("applecat-cli=${pkgver%%.r*}")
 conflicts=('applecat-cli')
