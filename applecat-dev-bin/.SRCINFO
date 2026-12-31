@@ -1,6 +1,6 @@
 pkgbase = applecat-dev-bin
 	pkgdesc = IRC client for the desktop that works as well with a screen reader as without one (prebuilt development build)
-	pkgver = 0.1.0dev407
+	pkgver = 0.1.0dev410
 	pkgrel = 1
 	url = https://github.com/CatsAreCool710/applecat.linux
 	arch = x86_64
@@ -35,13 +35,13 @@ pkgbase = applecat-dev-bin
 	optdepends = libsecret: keep the key for passwords in the keyring of the desktop
 	optdepends = speech-dispatcher: the fallback voice, for when no screen reader runs
 	optdepends = libotr: Off-the-Record encryption
-	provides = applecat=0.1.0dev407
+	provides = applecat=0.1.0dev410
 	conflicts = applecat
 	options = !strip
 	options = !debug
-	source_x86_64 = https://github.com/CatsAreCool710/applecat.linux/releases/download/v0.1.0-dev.407/applecat-0.1.0-dev.407-linux-x86_64.tar.gz
-	sha256sums_x86_64 = 3b7771a25dee81211e4a12641b66169d094ff11e654ebeb1e3531ae8c69de76e
-	source_aarch64 = https://github.com/CatsAreCool710/applecat.linux/releases/download/v0.1.0-dev.407/applecat-0.1.0-dev.407-linux-aarch64.tar.gz
-	sha256sums_aarch64 = 529e5cf936a7cb6c3210552fd767a4f90cccf0ed3719674d778fccd999a811a2
+	source_x86_64 = https://github.com/CatsAreCool710/applecat.linux/releases/download/v0.1.0-dev.410/applecat-0.1.0-dev.410-linux-x86_64.tar.gz
+	sha256sums_x86_64 = 5488146e89e7e63fe5bb771a48be4fe3762b00e63985686e3e21ab520533c242
+	source_aarch64 = https://github.com/CatsAreCool710/applecat.linux/releases/download/v0.1.0-dev.410/applecat-0.1.0-dev.410-linux-aarch64.tar.gz
+	sha256sums_aarch64 = 6a5d56f76f2548131e944e81733b0e0444db64365f73f6c1310904c66aa95152
 
 pkgname = applecat-dev-bin
