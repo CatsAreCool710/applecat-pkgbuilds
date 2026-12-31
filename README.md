@@ -11,8 +11,10 @@ These packages are not in the AUR. Build them from this repository.
 Choose what you want:
 
 - **The desktop version:** folders that begin with `applecat` alone. The program is `applecat`, with an entry in the menu. It opens `irc:` and `ircs:` links, and packages of scripts and plugins, which end in `.applecat`.
-- **The terminal version:** `applecat-cli`. The program is `applecat-cli`. It needs no desktop.
-- **Both:** `applecat-both`. This makes the same two packages as the other folders, in one go. Later you can remove either of them.
+- **The terminal version:** `applecat-cli`. The program is `applecat-cli`, and `applecat` starts it too. It needs no desktop.
+- **Both:** `applecat-both`. This makes the same packages as the other folders, in one go. Later you can remove either of them.
+
+Each folder also makes `applecat-common`, a small package with the command `applecat`. It opens the desktop version, or starts the terminal version when there is no desktop or only that one is installed. `applecat-cli` always starts the terminal version.
 
 Then choose where it comes from, which is the end of the folder's name:
 
@@ -82,7 +84,7 @@ A `-git` package takes the newest commit whenever you run `makepkg`, without `gi
 
 ## Removing
 
-`sudo pacman -Rns applecat-dev-bin applecat-cli-dev-bin`, or the ones that you have. Your settings and history stay in `~/.local/share/applecat`.
+`sudo pacman -Rns applecat-dev-bin applecat-cli-dev-bin applecat-common`, or the ones that you have. Your settings and history stay in `~/.local/share/applecat`.
 
 ## Where the downloads come from
 

@@ -41,5 +41,12 @@ for kind in "" -git -bin -dev-bin; do
             failed=1
         fi
     done
+    # The command is the same in all of them.
+    for program in applecat applecat-cli; do
+        if ! diff <(describe "$program$kind" applecat-common) <(describe "applecat-both$kind" applecat-common); then
+            echo "applecat-both$kind makes another applecat-common than the folder $program$kind does." >&2
+            failed=1
+        fi
+    done
 done
 exit "$failed"

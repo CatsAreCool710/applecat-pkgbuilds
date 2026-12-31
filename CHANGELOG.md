@@ -5,6 +5,7 @@
 ### Added
 
 - Packages for the desktop version, the terminal version and both: from a release, from the newest commit, and ready made by GitHub.
+- `applecat-common`, which every folder makes too, has the command `applecat`. It starts the desktop version, or the terminal version when there is no desktop or only that one is installed.
 
 ### Changed
 

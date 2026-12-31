@@ -5,27 +5,36 @@
 # update workflow keeps this one current. Each download is compared with the checksum
 # here, which the update workflow writes only when the signature of the build checks out.
 
-pkgname=applecat-dev-bin
+pkgbase=applecat-dev-bin
+pkgname=('applecat-common' 'applecat-dev-bin')
 pkgver=0.1.0dev410
 pkgrel=1
 pkgdesc='IRC client for the desktop that works as well with a screen reader as without one (prebuilt development build)'
 arch=('x86_64' 'aarch64')
 url='https://github.com/CatsAreCool710/applecat.linux'
 license=('GPL-3.0-or-later')
-# libsox is linked to all that follows 'sox' in this list, and doesn't load without any of it. Its
-# package calls most of that optional.
-depends=('icu' 'openssl' 'libgcc' 'libstdc++' 'gtk4' 'webkitgtk-6.0' 'glib2' 'hicolor-icon-theme' 'glibc'
-         'sox' 'alsa-lib' 'fftw' 'flac' 'lame' 'libebur128' 'libogg' 'libpulse' 'libsndfile'
-         'libvorbis' 'opencore-amr' 'sndio' 'speexdsp')
-optdepends=('applecat-cli: the same in a terminal'
-            'hunspell-en_us: check spelling in English, with other Hunspell dictionaries for other languages'
-            'orca: screen reader'
-            'xdg-utils: open links in the browser, and irc: links in AppleCat'
-            'libsecret: keep the key for passwords in the keyring of the desktop'
-            "speech-dispatcher: the fallback voice, for when no screen reader runs"
-            'libotr: Off-the-Record encryption')
-provides=("applecat=$pkgver")
-conflicts=('applecat')
+makedepends=('icu'
+             'openssl'
+             'libgcc'
+             'libstdc++'
+             'gtk4'
+             'webkitgtk-6.0'
+             'glib2'
+             'hicolor-icon-theme'
+             'glibc'
+             'sox'
+             'alsa-lib'
+             'fftw'
+             'flac'
+             'lame'
+             'libebur128'
+             'libogg'
+             'libpulse'
+             'libsndfile'
+             'libvorbis'
+             'opencore-amr'
+             'sndio'
+             'speexdsp')
 # .NET's files stay as they were built.
 options=('!strip' '!debug')
 # Such as 0.1.0-dev.21 for 0.1.0dev21, which pacman sorts before 0.1.0, the release it leads to.
@@ -36,11 +45,37 @@ source_aarch64=("$_from/applecat-$_version-linux-aarch64.tar.gz")
 sha256sums_x86_64=('5488146e89e7e63fe5bb771a48be4fe3762b00e63985686e3e21ab520533c242')
 sha256sums_aarch64=('6a5d56f76f2548131e944e81733b0e0444db64365f73f6c1310904c66aa95152')
 
-package() {
+package_applecat-common() {
+    pkgdesc='The applecat command, which starts AppleCat for the desktop or for the terminal'
+    arch=('any')
+    depends=('bash' 'coreutils')
+    # Before that, the package for the desktop had the command itself.
+    conflicts=('applecat<0.1.0dev411')
+    cd "$srcdir"
+    # The desktop's files and the terminal's have the same one.
+    local _command=(applecat*/usr/bin/applecat)
+    install -Dm755 "${_command[0]}" "$pkgdir/usr/bin/applecat"
+}
+
+package_applecat-dev-bin() {
+    pkgdesc='IRC client for the desktop that works as well with a screen reader as without one (prebuilt development build)'
+    # libsox is linked to all that follows 'sox' in this list, and doesn't load without any of it. Its
+    # package calls most of that optional.
+    depends=('icu' 'openssl' 'libgcc' 'libstdc++' 'gtk4' 'webkitgtk-6.0' 'glib2' 'hicolor-icon-theme' 'glibc'
+             'sox' 'alsa-lib' 'fftw' 'flac' 'lame' 'libebur128' 'libogg' 'libpulse' 'libsndfile'
+             'libvorbis' 'opencore-amr' 'sndio' 'speexdsp' 'applecat-common')
+    optdepends=('applecat-cli: the same in a terminal'
+                'hunspell-en_us: check spelling in English, with other Hunspell dictionaries for other languages'
+                'orca: screen reader'
+                'xdg-utils: open links in the browser, and irc: links in AppleCat'
+                'libsecret: keep the key for passwords in the keyring of the desktop'
+                "speech-dispatcher: the fallback voice, for when no screen reader runs"
+                'libotr: Off-the-Record encryption')
+    provides=("applecat=$pkgver")
+    conflicts=('applecat')
     cd "applecat-$_version-linux-$CARCH"
-    find usr -type f -exec install -Dm644 {} "$pkgdir/{}" \;
+    find usr -path usr/bin -prune -o -type f -exec install -Dm644 {} "$pkgdir/{}" \;
     install -Dm755 usr/lib/applecat/applecat "$pkgdir/usr/lib/applecat/applecat"
-    install -d "$pkgdir/usr/bin" "$pkgdir/usr/share/licenses"
-    ln -s ../lib/applecat/applecat "$pkgdir/usr/bin/applecat"
+    install -d "$pkgdir/usr/share/licenses"
     ln -s ../../lib/applecat/Licenses "$pkgdir/usr/share/licenses/applecat"
 }

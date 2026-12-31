@@ -2,26 +2,36 @@
 #
 # AppleCat for the desktop, built from the source of the newest release.
 
-pkgname=applecat
+pkgbase=applecat
+pkgname=('applecat-common' 'applecat')
 pkgver=0.1.0
 pkgrel=0
 pkgdesc='IRC client for the desktop that works as well with a screen reader as without one'
 arch=('x86_64' 'aarch64')
 url='https://github.com/CatsAreCool710/applecat.linux'
 license=('GPL-3.0-or-later')
-# libsox is linked to all that follows 'sox' in this list, and doesn't load without any of it. Its
-# package calls most of that optional.
-depends=('dotnet-runtime-11.0' 'sqlite' 'gtk4' 'webkitgtk-6.0' 'glib2' 'hicolor-icon-theme' 'glibc'
-         'sox' 'alsa-lib' 'fftw' 'flac' 'lame' 'libebur128' 'libogg' 'libpulse' 'libsndfile'
-         'libvorbis' 'opencore-amr' 'sndio' 'speexdsp')
-optdepends=('applecat-cli: the same in a terminal'
-            'hunspell-en_us: check spelling in English, with other Hunspell dictionaries for other languages'
-            'orca: screen reader'
-            'xdg-utils: open links in the browser, and irc: links in AppleCat'
-            'libsecret: keep the key for passwords in the keyring of the desktop'
-            "speech-dispatcher: the fallback voice, for when no screen reader runs"
-            'libotr: Off-the-Record encryption')
-makedepends=('dotnet-sdk-11.0' 'git')
+makedepends=('dotnet-sdk-11.0'
+             'git'
+             'dotnet-runtime-11.0'
+             'sqlite'
+             'gtk4'
+             'webkitgtk-6.0'
+             'glib2'
+             'hicolor-icon-theme'
+             'glibc'
+             'sox'
+             'alsa-lib'
+             'fftw'
+             'flac'
+             'lame'
+             'libebur128'
+             'libogg'
+             'libpulse'
+             'libsndfile'
+             'libvorbis'
+             'opencore-amr'
+             'sndio'
+             'speexdsp')
 checkdepends=('libotr' 'readline')
 # .NET's files stay as they were built.
 options=('!strip' '!debug')
@@ -67,11 +77,35 @@ check() {
     scripts/test.sh
 }
 
-package() {
+package_applecat-common() {
+    pkgdesc='The applecat command, which starts AppleCat for the desktop or for the terminal'
+    arch=('any')
+    depends=('bash' 'coreutils')
+    # Before that, the package for the desktop had the command itself.
+    conflicts=('applecat<0.1.0dev411')
+    cd applecat.linux/artifacts
+    # The desktop's files and the terminal's have the same one.
+    local _command=(applecat*/usr/bin/applecat)
+    install -Dm755 "${_command[0]}" "$pkgdir/usr/bin/applecat"
+}
+
+package_applecat() {
+    pkgdesc='IRC client for the desktop that works as well with a screen reader as without one'
+    # libsox is linked to all that follows 'sox' in this list, and doesn't load without any of it. Its
+    # package calls most of that optional.
+    depends=('dotnet-runtime-11.0' 'sqlite' 'gtk4' 'webkitgtk-6.0' 'glib2' 'hicolor-icon-theme' 'glibc'
+             'sox' 'alsa-lib' 'fftw' 'flac' 'lame' 'libebur128' 'libogg' 'libpulse' 'libsndfile'
+             'libvorbis' 'opencore-amr' 'sndio' 'speexdsp' 'applecat-common')
+    optdepends=('applecat-cli: the same in a terminal'
+                'hunspell-en_us: check spelling in English, with other Hunspell dictionaries for other languages'
+                'orca: screen reader'
+                'xdg-utils: open links in the browser, and irc: links in AppleCat'
+                'libsecret: keep the key for passwords in the keyring of the desktop'
+                "speech-dispatcher: the fallback voice, for when no screen reader runs"
+                'libotr: Off-the-Record encryption')
     cd applecat.linux/artifacts/applecat
-    find usr -type f -exec install -Dm644 {} "$pkgdir/{}" \;
+    find usr -path usr/bin -prune -o -type f -exec install -Dm644 {} "$pkgdir/{}" \;
     install -Dm755 usr/lib/applecat/applecat "$pkgdir/usr/lib/applecat/applecat"
-    install -d "$pkgdir/usr/bin" "$pkgdir/usr/share/licenses"
-    ln -s ../lib/applecat/applecat "$pkgdir/usr/bin/applecat"
+    install -d "$pkgdir/usr/share/licenses"
     ln -s ../../lib/applecat/Licenses "$pkgdir/usr/share/licenses/applecat"
 }
