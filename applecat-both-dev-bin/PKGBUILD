@@ -15,7 +15,9 @@ pkgdesc='IRC client that works as well with a screen reader as without one (preb
 arch=('x86_64' 'aarch64')
 url='https://github.com/CatsAreCool710/applecat.linux'
 license=('GPL-3.0-or-later')
-makedepends=('icu'
+makedepends=('bash'
+             'coreutils'
+             'icu'
              'openssl'
              'libgcc'
              'libstdc++'

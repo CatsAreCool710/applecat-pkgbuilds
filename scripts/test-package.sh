@@ -100,7 +100,8 @@ for folder in "$@"; do
     as_root pacman -Rns --noconfirm "${names[@]}"
 
     if grep -q '^source_aarch64=' "$folder/PKGBUILD"; then
-        (cd "$folder" && as_builder "${builder[@]}" --verifysource --config "$work/aarch64.conf")
+        # Only fetches and compares. --force, since applecat-common is the same file for both and is there already.
+        (cd "$folder" && as_builder "${builder[@]}" --verifysource --force --config "$work/aarch64.conf")
     fi
     for package in "${packages[@]}"; do
         digest=$(sha256sum "$package")
