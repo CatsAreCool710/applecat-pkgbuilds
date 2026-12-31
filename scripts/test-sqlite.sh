@@ -7,12 +7,13 @@ failed=0
 for folder in applecat{,-cli,-both}{,-git,-bin,-dev-bin}; do
     info="$folder/.SRCINFO"
     count=1
-    build=0
+    # Each folder makes several packages, so what one of them needs is there for building too.
+    build=1
     if [[ "$folder" == *-bin ]]; then
         count=0
+        build=0
     elif [[ "$folder" == applecat-both* ]]; then
         count=2
-        build=1
     fi
     if ! awk -v count="$count" -v build="$build" '
         $1 == "depends" && $3 == "sqlite" { requires++ }
